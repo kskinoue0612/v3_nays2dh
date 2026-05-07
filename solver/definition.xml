@@ -119,9 +119,7 @@
                 <Enumeration value="1" caption="Time dependent"/>
             </Item>
             <Item name="q_ups_const" caption="Constant value(m3/s)" description="Constant upstream discharge (m3/s); used when j_q=0." type="double" default="1"/>
-            <Item name="q_ups" caption="Time dependent value" description="Time-dependent upstream discharge series; used when j_q=1." type="functional">
-                <Param name="time" caption="Time(sec)" type="double"/>
-                <Value name="discharge" caption="Discharge(m3/s)" type="double"/>
+            <Item name="q_ups" caption="Time dependent value" description="Time-dependent upstream discharge series (m3/s); used when j_q=1." type="double" timeDependent="true">
                 <Condition type="isEqual" target="j_q" value="1"/>
             </Item>
             <Item name="j_q_t" caption="Type" description="Tributary discharge type: 0=constant, 1=time-dependent. Active when j_conf&gt;=1." type="integer" default="0">
@@ -132,9 +130,7 @@
             <Item name="q_ups_t_const" caption="Constant value (m3/s)" description="Constant tributary discharge (m3/s); used when j_q_t=0 with confluence enabled." type="double" default="1">
                 <Condition type="isGreaterThanOrEqual" target="j_conf" value="1"/>
             </Item>
-            <Item name="q_ups_t" caption="Time dependent value" description="Time-dependent tributary discharge series; used when j_q_t=1 with confluence enabled." type="functional">
-                <Param caption="Time (sec)" type="double"/>
-                <Value caption="Discharge (m3/s)" type="double"/>
+            <Item name="q_ups_t" caption="Time dependent value" description="Time-dependent tributary discharge series (m3/s); used when j_q_t=1 with confluence enabled." type="double" timeDependent="true">
                 <Condition type="and">
                     <Condition type="isEqual" target="j_q_t" value="1"/>
                     <Condition type="isGreaterThanOrEqual" target="j_conf" value="1"/>
@@ -152,9 +148,7 @@
                     <Condition type="isEqual" target="j_wl" value="2"/>
                 </Condition>
             </Item>
-            <Item name="h_dse" caption="Time dependent value" description="Time-dependent downstream water-level series; used when j_wl=2." type="functional">
-                <Param name="time" caption="Time (sec)" type="double"/>
-                <Value name="waterlevel" caption="Water level (m)" type="double"/>
+            <Item name="h_dse" caption="Time dependent value" description="Time-dependent downstream water-level series (m); used when j_wl=2." type="double" timeDependent="true">
                 <Condition type="isEqual" target="j_wl" value="2"/>
             </Item>
             <Item name="j_slope" caption="Slope for uniform flow" description="Source of slope for downstream uniform-flow assumption: 0=computed from grid geometry, 1=user-supplied constant." type="integer" default="0">
