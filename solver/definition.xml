@@ -28,14 +28,14 @@
                 <Enumeration value="1" caption="Enabled : TypeA, from left bank"/>
                 <Enumeration value="2" caption="Enabled : TypeB, from left bank"/>
                 <Enumeration value="3" caption="Enabled : TypeB, from right bank"/>
-                <Condition type="and_">
+                <Condition type="and">
                     <Condition type="isEqual" target="edition" value="1"/>
                 </Condition>
             </Item>
             <Item name="j_mix" caption="   +Bed material type" type="integer" default="0">
                 <Enumeration value="0" caption="Uniform"/>
                 <Enumeration value="1" caption="Non-uniform"/>
-                <Condition type="and_">
+                <Condition type="and">
                     <Condition type="isEqual" target="j_bank" value="0"/>
                     <Condition type="isEqual" target="j_bedload" value="1"/>
                     <Condition type="isEqual" target="edition" value="1"/>
@@ -44,14 +44,14 @@
             <Item name="j_qbqs" caption="   +Sediment transport type" type="integer" default="1">
                 <Enumeration value="1" caption="Bed load"/>
                 <Enumeration value="2" caption="Bed load and Suspended load"/>
-                <Condition type="and_">
+                <Condition type="and">
                     <Condition type="isEqual" target="edition" value="1"/>
                 </Condition>
             </Item>
             <Item name="j_bedload" caption="   +Bedload transport formula for uniform sediment" type="integer" default="1">
                 <Enumeration value="0" caption="M.P.M formula"/>
                 <Enumeration value="1" caption="Ashida and Michiue formula"/>
-                <Condition type="and_">
+                <Condition type="and">
                     <Condition type="isEqual" target="j_mix" value="0"/>
                     <Condition type="isEqual" target="edition" value="1"/>
                 </Condition>
@@ -59,7 +59,7 @@
             <Item name="j_qb_vec" caption="   +Vector of bedload transport" type="integer" default="0">
                 <Enumeration value="0" caption="Watanabe formula"/>
                 <Enumeration value="1" caption="Ashida, Egashira and Liu formula"/>
-                <Condition type="and_">
+                <Condition type="and">
                     <Condition type="isEqual" target="j_bank" value="0"/>
                     <Condition type="isEqual" target="edition" value="1"/>
                 </Condition>
@@ -67,14 +67,14 @@
             <Item name="j_qsu" caption="   +Formula of upward flux of suspended load from river bed" type="integer" default="0">
                 <Enumeration value="0" caption="Itakura and Kishi formula"/>
                 <Enumeration value="1" caption="Lane - Kalinske formula"/>
-                <Condition type="and_">
+                <Condition type="and">
                     <Condition type="isEqual" target="edition" value="1"/>
                 </Condition>
             </Item>
             <Item name="j_bank" caption="   +Bank erosion" type="integer" default="0">
                 <Enumeration value="0" caption="Disabled"/>
                 <Enumeration value="1" caption="Enabled"/>
-                <Condition type="and_">
+                <Condition type="and">
                     <Condition type="isEqual" target="j_conf" value="0"/>
                     <Condition type="isEqual" target="j_mix" value="0"/>
                     <Condition type="isEqual" target="j_qb_vec" value="0"/>
@@ -84,7 +84,7 @@
             <Item name="j_collaps" caption="   +Slope collapse model" type="integer" default="0">
                 <Enumeration value="0" caption="No"/>
                 <Enumeration value="1" caption="Yes"/>
-                <Condition type="and_">
+                <Condition type="and">
                     <Condition type="isEqual" target="edition" value="1"/>
                 </Condition>
             </Item>
@@ -92,14 +92,14 @@
                 <Enumeration value="0" caption="Constant eddy viscosity"/>
                 <Enumeration value="1" caption="Zero equation model"/>
                 <Enumeration value="2" caption="K-epsilon model"/>
-                <Condition type="and_">
+                <Condition type="and">
                     <Condition type="isEqual" target="edition" value="1"/>
                 </Condition>
             </Item>
             <Item name="j_zb" caption="   +How to set elevation of fixed bed" type="integer" default="0">
                 <Enumeration value="0" caption="Use initial bed elevations of fixed bed cells"/>
                 <Enumeration value="1" caption="Use elevation data of fixed bed"/>
-                <Condition type="and_">
+                <Condition type="and">
                     <Condition type="isEqual" target="edition" value="1"/>
                 </Condition>
             </Item>
@@ -109,7 +109,7 @@
             <Item name="jrep" caption="Periodic boundary condition" type="integer" default="0">
                 <Enumeration value="0" caption="Disabled"/>
                 <Enumeration value="1" caption="Enabled"/>
-                <Condition type="and_">
+                <Condition type="and">
                     <Condition type="isEqual" target="j_conf" value="0"/>
                     <Condition type="isEqual" target="j_qbup" value="0"/>
                 </Condition>
@@ -135,7 +135,7 @@
             <Item name="q_ups_t" caption="Time dependent value" type="functional">
                 <Param caption="Time (sec)" type="double"/>
                 <Value caption="Discharge (m3/s)" type="double"/>
-                <Condition type="and_">
+                <Condition type="and">
                     <Condition type="isEqual" target="j_q_t" value="1"/>
                     <Condition type="isGreaterThanOrEqual" target="j_conf" value="1"/>
                 </Condition>
@@ -147,7 +147,7 @@
                 <Enumeration value="3" caption="Free Outflow"/>
             </Item>
             <Item name="h_dse_const" caption="Constant value (m)" type="double" default="0">
-                <Condition type="or_">
+                <Condition type="or">
                     <Condition type="isEqual" target="j_wl" value="0"/>
                     <Condition type="isEqual" target="j_wl" value="2"/>
                 </Condition>
@@ -163,7 +163,7 @@
                 <Condition type="isEqual" target="j_wl" value="1"/>
             </Item>
             <Item name="bh_slope" caption="Slope value at downstream" type="double" default="0.001">
-                <Condition type="and_">
+                <Condition type="and">
                     <Condition type="isEqual" target="j_wl" value="1"/>
                     <Condition type="isEqual" target="j_slope" value="1"/>
                 </Condition>
@@ -176,18 +176,18 @@
             <Item name="j_upv_slope" caption="Slope for uniform flow" type="integer" default="0">
                 <Enumeration value="0" caption="Calculated from geographic data"/>
                 <Enumeration value="1" caption="Constant value"/>
-                <Condition type="and_">
+                <Condition type="and">
                     <Condition type="isEqual" target="jrep" value="0"/>
                     <Condition type="isEqual" target="j_upv" value="1"/>
                 </Condition>
             </Item>
             <Item name="upv_slope" caption="   Slope value at upstream" type="double" default="0.001">
-                <Condition type="and_">
+                <Condition type="and">
                     <Condition type="isEqual" target="j_upv_slope" value="1"/>
                 </Condition>
             </Item>
             <Item name="upv_slope_t" caption="    +Slope value of tributary channel" type="double" default="0.001">
-                <Condition type="and_">
+                <Condition type="and">
                     <Condition type="isEqual" target="j_upv_slope" value="1"/>
                     <Condition type="isGreaterThanOrEqual" target="j_conf" value="1"/>
                 </Condition>
@@ -195,7 +195,7 @@
             <Item name="j_qbup" caption="Change the supply rate of sediment from the upstream boundary" type="integer" default="0">
                 <Enumeration value="0" caption="No"/>
                 <Enumeration value="1" caption="Yes"/>
-                <Condition type="and_">
+                <Condition type="and">
                     <Condition type="isEqual" target="edition" value="1"/>
                     <Condition type="isEqual" target="jrep" value="0"/>
                 </Condition>
@@ -238,7 +238,7 @@
                 <Condition type="isEqual" target="i_flow" value="1"/>
             </Item>
             <Item name="h_slope_t" caption="   +Initial water-surface slope of tributary channel" type="double" default="0.001">
-                <Condition type="and_">
+                <Condition type="and">
                     <Condition type="isEqual" target="i_flow" value="0"/>
                     <Condition type="isGreaterThanOrEqual" target="j_conf" value="1"/>
                 </Condition>
@@ -284,7 +284,7 @@
             <Item name="j_mix_dis" caption="Grain size distribution is given based on;" type="integer" default="0">
                 <Enumeration value="0" caption="Passing percenrage"/>
                 <Enumeration value="1" caption="Fraction"/>
-                <Condition type="and_">
+                <Condition type="and">
                     <Condition type="isEqual" target="j_mix" value="1"/>
                 </Condition>
             </Item>
@@ -300,7 +300,7 @@
                 <Value name="pp7" caption="Region8(%)"  type="double"/>
                 <Value name="pp8" caption="Region9(%)"  type="double"/>
                 <Value name="pp9" caption="Region10(%)" type="double"/>
-                <Condition type="and_">
+                <Condition type="and">
                     <Condition type="isEqual" target="j_mix" value="1"/>
                     <Condition type="isEqual" target="j_mix_dis" value="0"/>
                 </Condition>
@@ -317,7 +317,7 @@
                 <Value name="fraction7" caption="Region8(%)"  type="double"/>
                 <Value name="fraction8" caption="Region9(%)"  type="double"/>
                 <Value name="fraction9" caption="Region10(%)" type="double"/>
-                <Condition type="and_">
+                <Condition type="and">
                     <Condition type="isEqual" target="j_mix" value="1"/>
                     <Condition type="isEqual" target="j_mix_dis" value="1"/>
                 </Condition>
@@ -325,7 +325,7 @@
             <Item name="j_mix_dis_dep" caption="Grain size distribution in deposited layer is;" type="integer" default="0">
                 <Enumeration value="0" caption="Same in mixed layer"/>
                 <Enumeration value="1" caption="Given"/>
-                <Condition type="and_">
+                <Condition type="and">
                     <Condition type="isEqual" target="j_mix" value="1"/>
                 </Condition>
             </Item>
@@ -341,7 +341,7 @@
                 <Value name="pp7" caption="Region8(%)"  type="double"/>
                 <Value name="pp8" caption="Region9(%)"  type="double"/>
                 <Value name="pp9" caption="Region10(%)" type="double"/>
-                <Condition type="and_">
+                <Condition type="and">
                     <Condition type="isEqual" target="j_mix" value="1"/>
                     <Condition type="isEqual" target="j_mix_dis" value="0"/>
                     <Condition type="isEqual" target="j_mix_dis_dep" value="1"/>
@@ -359,7 +359,7 @@
                 <Value name="fraction7" caption="Region8(%)"  type="double"/>
                 <Value name="fraction8" caption="Region9(%)"  type="double"/>
                 <Value name="fraction9" caption="Region10(%)" type="double"/>
-                <Condition type="and_">
+                <Condition type="and">
                     <Condition type="isEqual" target="j_mix" value="1"/>
                     <Condition type="isEqual" target="j_mix_dis" value="1"/>
                     <Condition type="isEqual" target="j_mix_dis_dep" value="1"/>
@@ -395,13 +395,13 @@
                 <Condition type="isEqual" target="j_bank" value="1"/>
             </Item>
             <Item name="i_smooth" caption="Smoothing range in downstream direction" type="integer" default="5">
-                <Condition type="and_">
+                <Condition type="and">
                     <Condition type="isEqual" target="j_bank" value="1"/>
                     <Condition type="isEqual" target="j_smooth" value="1"/>
                 </Condition>
             </Item>
             <Item name="tantc" caption="Tangent value of the critical angle of repose of the bed material" type="double" default="0.3">
-                <Condition type="or_">
+                <Condition type="or">
                     <Condition type="isEqual" target="j_bank" value="1"/>
                     <Condition type="isEqual" target="j_collaps" value="1"/>
                 </Condition>
@@ -410,7 +410,7 @@
 
         <Group caption="+Secondary flow">
             <Item name="snst" caption="Strength of secondary flows for sediment transport" type="double" default="7.0">
-                <Condition type="and_">
+                <Condition type="and">
                     <Condition type="isEqual" target="edition" value="1"/>
                 </Condition>
             </Item>
@@ -423,39 +423,39 @@
 
         <Group caption="+Others">
             <Item name="rho" caption="Density of water (kg/m&lt;sup&gt;3&lt;/sup&gt;)" type="double" default="1000.0">
-                <Condition type="and_">
+                <Condition type="and">
                     <Condition type="isEqual" target="edition" value="1"/>
                 </Condition>
             </Item>
             <Item name="spec" caption="Relative weight of bed material" type="double" default="1.65">
-                <Condition type="and_">
+                <Condition type="and">
                     <Condition type="isEqual" target="edition" value="1"/>
                 </Condition>
             </Item>
             <Item name="slambda" caption="Void ratio of bed material" type="double" default="0.4">
-                <Condition type="and_">
+                <Condition type="and">
                     <Condition type="isEqual" target="edition" value="1"/>
                 </Condition>
             </Item>
             <Item name="a_snu" caption="A for eddy viscosity coefficient (k/6u*h x A + B)" type="double" default="1">
-                <Condition type="and_">
+                <Condition type="and">
                     <Condition type="isEqual" target="edition" value="1"/>
                     <Condition type="isEqual" target="j_snu" value="1"/>
                 </Condition>
             </Item>
             <Item name="b_snu" caption="B for eddy viscosity coefficient (k/6u*h x A + B)" type="double" default="0">
-                <Condition type="and_">
+                <Condition type="and">
                     <Condition type="isEqual" target="edition" value="1"/>
                     <Condition type="isEqual" target="j_snu" value="1"/>
                 </Condition>
             </Item>
             <Item name="csm" caption="Morphological factor" type="double" default="1">
-                <Condition type="and_">
+                <Condition type="and">
                     <Condition type="isEqual" target="edition" value="1"/>
                 </Condition>
             </Item>
             <Item name="n_parallel" caption="Number of threads for parallel computation (Only multi core PC)" type="integer" default="1">
-                <Condition type="and_">
+                <Condition type="and">
                     <Condition type="isEqual" target="edition" value="1"/>
                 </Condition>
             </Item>
@@ -465,7 +465,7 @@
             <Item name="write_flag" caption="Output temporary files" type="integer" default="0">
                 <Enumeration value="0" caption="No"/>
                 <Enumeration value="1" caption="Yes"/>
-                <Condition type="and_">
+                <Condition type="and">
                     <Condition type="isEqual" target="edition" value="1"/>
                 </Condition>
             </Item>
@@ -489,55 +489,55 @@
                 <Condition type="isEqual" target="write_flag" value="1"/>
             </Item>
             <Item name="outtime_tmp1" caption="Output time of temp file 1(unit:second)" type="double" default="40">
-                <Condition type="and_">
+                <Condition type="and">
                     <Condition type="isEqual" target="write_flag" value="1"/>
                     <Condition type="isGreaterThan" target="n_tempfile" value="0"/>
                 </Condition>
             </Item>
             <Item name="outtime_tmp2" caption="Output time of temp file 2(unit:second)" type="double" default="60">
-                <Condition type="and_">
+                <Condition type="and">
                     <Condition type="isEqual" target="write_flag" value="1"/>
                     <Condition type="isGreaterThan" target="n_tempfile" value="1"/>
                 </Condition>
             </Item>
             <Item name="outtime_tmp3" caption="Output time of temp file 3(unit:second)" type="double" default="80">
-                <Condition type="and_">
+                <Condition type="and">
                     <Condition type="isEqual" target="write_flag" value="1"/>
                     <Condition type="isGreaterThan" target="n_tempfile" value="2"/>
                 </Condition>
             </Item>
             <Item name="outtime_tmp4" caption="Output time of temp file 4(unit:second)" type="double" default="100">
-                <Condition type="and_">
+                <Condition type="and">
                     <Condition type="isEqual" target="write_flag" value="1"/>
                     <Condition type="isGreaterThan" target="n_tempfile" value="3"/>
                 </Condition>
             </Item>
             <Item name="outtime_tmp5" caption="Output time of temp file 5(unit:second)" type="double" default="120">
-                <Condition type="and_">
+                <Condition type="and">
                     <Condition type="isEqual" target="write_flag" value="1"/>
                     <Condition type="isGreaterThan" target="n_tempfile" value="4"/>
                 </Condition>
             </Item>
             <Item name="outtime_tmp6" caption="Output time of temp file 6(unit:second)" type="double" default="140">
-                <Condition type="and_">
+                <Condition type="and">
                     <Condition type="isEqual" target="write_flag" value="1"/>
                     <Condition type="isGreaterThan" target="n_tempfile" value="5"/>
                 </Condition>
             </Item>
             <Item name="outtime_tmp7" caption="Output time of temp file 7(unit:second)" type="double" default="160">
-                <Condition type="and_">
+                <Condition type="and">
                     <Condition type="isEqual" target="write_flag" value="1"/>
                     <Condition type="isGreaterThan" target="n_tempfile" value="6"/>
                 </Condition>
             </Item>
             <Item name="outtime_tmp8" caption="Output time of temp file 8(unit:second)" type="double" default="180">
-                <Condition type="and_">
+                <Condition type="and">
                     <Condition type="isEqual" target="write_flag" value="1"/>
                     <Condition type="isGreaterThan" target="n_tempfile" value="7"/>
                 </Condition>
             </Item>
             <Item name="outtime_tmp9" caption="Output time of temp file 9(unit:second)" type="double" default="200">
-                <Condition type="and_">
+                <Condition type="and">
                     <Condition type="isEqual" target="write_flag" value="1"/>
                     <Condition type="isGreaterThan" target="n_tempfile" value="8"/>
                 </Condition>
@@ -545,7 +545,7 @@
             <Item name="read_flag" caption="Calculate from initial or temporary file" type="integer" default="0">
                 <Enumeration value="0" caption="Initial"/>
                 <Enumeration value="1" caption="Restart"/>
-                <Condition type="and_">
+                <Condition type="and">
                     <Condition type="isEqual" target="edition" value="1"/>
                 </Condition>
             </Item>
@@ -558,42 +558,42 @@
             <Item name="jop_vort" caption="Vorticity" type="integer" default="0">
                 <Enumeration value="0" caption="Yes"/>
                 <Enumeration value="1" caption="No"/>
-                <Condition type="and_">
+                <Condition type="and">
                     <Condition type="isEqual" target="edition" value="1"/>
                 </Condition>
             </Item>
             <Item name="jop_fr" caption="Froude number" type="integer" default="0">
                 <Enumeration value="0" caption="Yes"/>
                 <Enumeration value="1" caption="No"/>
-                <Condition type="and_">
+                <Condition type="and">
                     <Condition type="isEqual" target="edition" value="1"/>
                 </Condition>
             </Item>
             <Item name="jop_zmin" caption="Minimun bed elevation in the cross sections" type="integer" default="0">
                 <Enumeration value="0" caption="Yes"/>
                 <Enumeration value="1" caption="No"/>
-                <Condition type="and_">
+                <Condition type="and">
                     <Condition type="isEqual" target="edition" value="1"/>
                 </Condition>
             </Item>
             <Item name="jop_zave" caption="Averaged bed elevation in the cross sections" type="integer" default="0">
                 <Enumeration value="0" caption="Yes"/>
                 <Enumeration value="1" caption="No"/>
-                <Condition type="and_">
+                <Condition type="and">
                     <Condition type="isEqual" target="edition" value="1"/>
                 </Condition>
             </Item>
             <Item name="jop_have" caption="Averaged water level in the cross sections" type="integer" default="0">
                 <Enumeration value="0" caption="Yes"/>
                 <Enumeration value="1" caption="No"/>
-                <Condition type="and_">
+                <Condition type="and">
                     <Condition type="isEqual" target="edition" value="1"/>
                 </Condition>
             </Item>
             <Item name="jop_fb" caption="Elevation of fixed bed" type="integer" default="0">
                 <Enumeration value="0" caption="Yes"/>
                 <Enumeration value="1" caption="No"/>
-                <Condition type="and_">
+                <Condition type="and">
                     <Condition type="isEqual" target="edition" value="1"/>
                     <Condition type="isEqual" target="j_qbs" value="1"/>
                 </Condition>
@@ -601,7 +601,7 @@
             <Item name="jop_sh" caption="Shields number" type="integer" default="0">
                 <Enumeration value="0" caption="Yes"/>
                 <Enumeration value="1" caption="No"/>
-                <Condition type="and_">
+                <Condition type="and">
                     <Condition type="isEqual" target="edition" value="1"/>
                     <Condition type="isEqual" target="j_qbs" value="1"/>
                 </Condition>
@@ -609,7 +609,7 @@
             <Item name="jop_qb" caption="Bedload" type="integer" default="0">
                 <Enumeration value="0" caption="Yes"/>
                 <Enumeration value="1" caption="No"/>
-                <Condition type="and_">
+                <Condition type="and">
                     <Condition type="isEqual" target="edition" value="1"/>
                     <Condition type="isEqual" target="j_qbs" value="1"/>
                 </Condition>
@@ -617,7 +617,7 @@
             <Item name="jop_sc" caption="Suspended load concentration" type="integer" default="0">
                 <Enumeration value="0" caption="Yes"/>
                 <Enumeration value="1" caption="No"/>
-                <Condition type="and_">
+                <Condition type="and">
                     <Condition type="isEqual" target="edition" value="1"/>
                     <Condition type="isEqual" target="j_qbs" value="1"/>
                     <Condition type="isEqual" target="j_qbqs" value="1"/>
@@ -626,7 +626,7 @@
             <Item name="jop_md" caption="Mean diameter" type="integer" default="0">
                 <Enumeration value="0" caption="Yes"/>
                 <Enumeration value="1" caption="No"/>
-                <Condition type="and_">
+                <Condition type="and">
                     <Condition type="isEqual" target="edition" value="1"/>
                     <Condition type="isEqual" target="j_qbs" value="1"/>
                     <Condition type="isEqual" target="j_mix" value="1"/>
