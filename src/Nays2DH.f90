@@ -10295,7 +10295,12 @@ Program Shimizu
     use vorticity_eq_m
     use cross_sectional_output
 
-    use iricmi
+    use terracoupler_model
+    use terracoupler_cc
+    use terracoupler_time
+    use terracoupler_global_output
+    use terracoupler_gui_coorp
+    use terracoupler_not_with_regionname
 
     implicit none
     integer :: i,j,k
@@ -10342,7 +10347,6 @@ Program Shimizu
     REAL(8), DIMENSION(:), ALLOCATABLE :: xtmp, ytmp, ytmp2
     INTEGER :: tmpint
     integer :: iricmi_dump
-    real(8), parameter:: iricmi_dummy_dump_interval = -1 ! negative means manual output
 
     ! For Hot Stat
     integer :: i_re_flag_i, i_re_flag_o, n_rest, i_tmp_count
@@ -10369,11 +10373,11 @@ Program Shimizu
 
     lcount = 0
 
-    call iricmi_model_init(ier)
+    ier = tc_model_init()
 
-    call iricmi_read_grid2d_str_size(ni4, nj4, ier)
+    ier = tc_read_grid_structured2d_size(ni4, nj4)
     allocate (x8(ni4,nj4), y8(ni4,nj4))
-    call iricmi_read_grid2d_coords(x8, y8, ier)
+    ier = tc_read_grid_structured2d_coords(x8, y8)
 
     allocate (z8(ni4,nj4))
     allocate (zb8(ni4,nj4))
@@ -10386,20 +10390,20 @@ Program Shimizu
     allocate (vegeh     (ni4-1, nj4-1))
     allocate (mix_cell  (ni4-1, nj4-1))
 
-    call iricmi_read_grid_real_node('Elevation', z8, ier)
-    call iricmi_read_grid_real_node('Elevation_zb', zb8, ier)
-    call iricmi_read_grid_integer_cell('Obstacle', obst4, ier)
-    call iricmi_read_grid_integer_cell('Fix_movable', fm4, ier)
-    call iricmi_read_grid_real_cell('vege_density', vege4, ier)
-    call iricmi_read_grid_real_cell('vege_height', vegeh, ier)
-    call iricmi_read_grid_real_cell('roughness_cell', roughness4, ier)
-    call iricmi_read_grid_integer_cell('mix_cell', mix_cell, ier)
+    ier = tc_read_grid_node_double('Elevation', z8)
+    ier = tc_read_grid_node_double('Elevation_zb', zb8)
+    ier = tc_read_grid_cell_integer('Obstacle', obst4)
+    ier = tc_read_grid_cell_integer('Fix_movable', fm4)
+    ier = tc_read_grid_cell_double('vege_density', vege4)
+    ier = tc_read_grid_cell_double('vege_height', vegeh)
+    ier = tc_read_grid_cell_double('roughness_cell', roughness4)
+    ier = tc_read_grid_cell_integer('mix_cell', mix_cell)
 
-    call iricmi_read_integer('edition', edition, ier)
+    ier = tc_read_cc_integer('edition', edition)
 
     ! ---- Parameters for Confluence -----
 
-    call iricmi_read_integer('j_conf', j_conf, ier)
+    ier = tc_read_cc_integer('j_conf', j_conf)
     !
     !  j_conf = 0 合流点無し
     !  j_conf = 1 合流点あり(タイプA分岐合流)
@@ -10417,12 +10421,12 @@ Program Shimizu
     end if
     !
     if (j_conf >= 1) then
-        call iricmi_read_integer('j_m1', j_m1, ier)
-        call iricmi_read_integer('j_m2', j_m2, ier)
-        call iricmi_read_integer('j_t1', j_t1, ier)
-        call iricmi_read_integer('j_t2', j_t2, ier)
-        call iricmi_read_integer('i_t1', i_t1, ier)
-        call iricmi_read_integer('i_t2', i_t2, ier)
+        ier = tc_read_cc_integer('j_m1', j_m1)
+        ier = tc_read_cc_integer('j_m2', j_m2)
+        ier = tc_read_cc_integer('j_t1', j_t1)
+        ier = tc_read_cc_integer('j_t2', j_t2)
+        ier = tc_read_cc_integer('i_t1', i_t1)
+        ier = tc_read_cc_integer('i_t2', i_t2)
         j_m1 = j_m1-1
         j_m2 = j_m2-1
         j_t1 = j_t1-1
@@ -10445,74 +10449,74 @@ Program Shimizu
     !
     ! ---- Parameters for Downstream Water Surface Elevation -----
     !
-    call iricmi_read_integer('j_wl', j_wl, ier)
+    ier = tc_read_cc_integer('j_wl', j_wl)
     !
     !   j_wl = 0 ...下流端水位一定値を与える(h_down)
     !   j_wl = 1 ...下流端水位は等流計算で求める
     !   j_wl = 2 ...下流端水位はファイルから読み込む
     !   j_wl = 3 ...下流端水位は自由流出
 
-    call iricmi_read_real('h_dse_const', h_down, ier)
+    ier = tc_read_cc_double('h_dse_const', h_down)
     h_dse = h_down
     if (j_wl == 2) then
         ! time dependent value is loaded to h_dse
-        call iricmi_rin_real('h_dse', h_dse, ier)
+        ier = tc_rin_cc_double('h_dse', h_dse)
     end if
     !
     !   h_down = 下流端水位の値(上記j_wl=0の時のみ有効)
 
-    call iricmi_read_integer('j_slope', j_slope, ier)
+    ier = tc_read_cc_integer('j_slope', j_slope)
     !
     !   上記j_wl=1の時等流計算に用いる勾配を
     !   j_slope=0.... 河床データから自動的に計算する
     !   j_slope=1.... 与える→この時は与える値は次のbh_slopeの値
 
-    call iricmi_read_real('bh_slope', bh_slope, ier)
+    ier = tc_read_cc_double('bh_slope', bh_slope)
     !
     !   上記j_wl=1でj_slope=1の場合に与える勾配 = bh_slope
     !
     ! ------ Parameters for Upstream Boundary ------
     !
-    call iricmi_read_integer('j_upv', j_upv, ier)
+    ier = tc_read_cc_integer('j_upv', j_upv)
     !
     !  j_upv =1 上流端の流速を等流計算で与える
     !  j_upv =2 上流端の流速を、上流端の水深を使って流量から逆算する
     !
-    call iricmi_read_integer('j_upv_slope', j_upv_slope, ier)
+    ier = tc_read_cc_integer('j_upv_slope', j_upv_slope)
     !
     !  上記j_upv=1のときの等流計算に使用する勾配の与え方
     !
     !    j_upv_slope=0 .... 河床データから自動的に計算
     !    j_upv_slope=1 .... 値を与える→この場合は次の項目のuvp_slope
     !
-    call iricmi_read_real('upv_slope', upv_slope, ier)
-    call iricmi_read_real('upv_slope_t', upv_slope_t, ier)
+    ier = tc_read_cc_double('upv_slope', upv_slope)
+    ier = tc_read_cc_double('upv_slope_t', upv_slope_t)
     !                       
     !   上記j_upv=1でj_upv_slope=1の場合に与える勾配 = upv_slope
     !   支川側の勾配 = upv_slope_t
     !
     ! ---- Parameters for Initial Water Surface Profile-----
     !
-    call iricmi_read_integer('i_flow', i_flow, ier)
+    ier = tc_read_cc_integer('i_flow', i_flow)
     !
     !   i_flow=0 初期水面形は直線(一定勾配)
     !   i_flow=1 初期水面形は折線(１折点と２直線)
     !   i_flow=2 初期水面形は等流計算
     !   i_flow=3 初期水面形は不等流計算
 
-    call iricmi_read_real('h_slope', h_slope, ier)
-    call iricmi_read_real('h_slope_t', h_slope_t, ier)
+    ier = tc_read_cc_double('h_slope', h_slope)
+    ier = tc_read_cc_double('h_slope_t', h_slope_t)
     !
     !  上記i_flow=0のときの初期水面勾配  
     !  上記i_flow=0のときの支川の初期水面勾配  
 
-    call iricmi_read_real('x_bk', x_bk, ier)
+    ier = tc_read_cc_double('x_bk', x_bk)
     !
     !  上記i_flow=1のときの勾配変化点の下流からの距離 x_bk
     !   
-    call iricmi_read_real('h_slope_1', h_slope_1, ier)
-    call iricmi_read_real('h_slope_2', h_slope_2, ier)
-    call iricmi_read_real('h_slope_12t', h_slope_12t, ier)
+    ier = tc_read_cc_double('h_slope_1', h_slope_1)
+    ier = tc_read_cc_double('h_slope_2', h_slope_2)
+    ier = tc_read_cc_double('h_slope_12t', h_slope_12t)
     !
     !  上記i_flow=1のときの初期水面勾配(下流側)h_slope_1
     !  上記i_flow=1のときの初期水面勾配(上流側)h_slope_2
@@ -10520,8 +10524,8 @@ Program Shimizu
     !
     ! ---- Parameters for Bed Material  -----
     !
-    call iricmi_read_real('diam', diam, ier)
-    call iricmi_read_real('tantc', tantc, ier)
+    ier = tc_read_cc_double('diam', diam)
+    ier = tc_read_cc_double('tantc', tantc)
 
     diam    = diam / 1000.d0
     r_tantc = 1.d0 / tantc
@@ -10537,42 +10541,41 @@ Program Shimizu
     !  j_qb_vec  : How to calculate bedload transport vector at cell boundaries
     !              0: Watanabe formula, 1: Ashida, Egashira and Liu formula
 
-    call iricmi_read_integer('j_qbqs', j_qbqs, ier)
-    call iricmi_read_integer('j_bedload', j_bedload, ier)
+    ier = tc_read_cc_integer('j_qbqs', j_qbqs)
+    ier = tc_read_cc_integer('j_bedload', j_bedload)
 
-    call iricmi_read_integer('j_qb_vec', j_qb_vec, ier)
+    ier = tc_read_cc_integer('j_qb_vec', j_qb_vec)
 
-    call iricmi_read_integer('j_qsu', j_qsu, ier)
+    ier = tc_read_cc_integer('j_qsu', j_qsu)
 
-    call iricmi_read_integer('j_collaps', j_collaps, ier)
+    ier = tc_read_cc_integer('j_collaps', j_collaps)
 
     !
     ! ---- Parameters on Time Setting -----
     !
 
-    call iricmi_read_real('thstart', thstart, ier)
-    call iricmi_read_real('etime', etime, ier)
+    ier = tc_read_cc_double('thstart', thstart)
+    ier = tc_read_cc_double('etime', etime)
 
-    call iricmi_read_real('tuk', tuk, ier)
-    call iricmi_read_real('dt', dt, ier)
-    call iricmi_read_real('ster', ster, ier)
-    call iricmi_read_integer('j_qbs', j_qbs, ier)
-    call iricmi_read_real('t_out_start', t_out_start, ier)
+    ier = tc_read_cc_double('tuk', tuk)
+    ier = tc_read_cc_double('dt', dt)
+    ier = tc_read_cc_double('ster', ster)
+    ier = tc_read_cc_integer('j_qbs', j_qbs)
+    ier = tc_read_cc_double('t_out_start', t_out_start)
     !
-     call iricmi_rout_exchange_interval(dt, ier)
-     call iricmi_rout_dump_interval(iricmi_dummy_dump_interval, ier)
+     ier = tc_rout_exchange_interval(dt)
 
     ! ---- Parameters for Numerical Calculation -----
     !
-    call iricmi_read_integer('jrep', jrep, ier)
-    call iricmi_read_integer('j_snu', j_snu, ier)
-    call iricmi_read_integer('j_cip', j_cip, ier)
-    call iricmi_read_real('snst', snst, ier)
-    call iricmi_read_integer('j_sf', j_sf, ier)
+    ier = tc_read_cc_integer('jrep', jrep)
+    ier = tc_read_cc_integer('j_snu', j_snu)
+    ier = tc_read_cc_integer('j_cip', j_cip)
+    ier = tc_read_cc_double('snst', snst)
+    ier = tc_read_cc_integer('j_sf', j_sf)
 
     if( j_snu == 1 ) then
-        call iricmi_read_real('a_snu', a_snu, ier)
-        call iricmi_read_real('b_snu', b_snu, ier)
+        ier = tc_read_cc_double('a_snu', a_snu)
+        ier = tc_read_cc_double('b_snu', b_snu)
     else
         a_snu = 1.d0
         b_snu = 0.d0
@@ -10580,24 +10583,24 @@ Program Shimizu
 
     ! ---- Parameter for parallel computation ----
 
-    call iricmi_read_integer('n_parallel', n_parallel, ier)
+    ier = tc_read_cc_integer('n_parallel', n_parallel)
 
     ! n_parallel = 2
 
     !
     ! ------ Parameters for Bank Erosion ------
     !
-    call iricmi_read_integer('j_bank', j_bank, ier)
-    call iricmi_read_integer('i_erosion_start', i_erosion_start, ier)
-    call iricmi_read_integer('i_erosion_end', i_erosion_end, ier)
-    call iricmi_read_real('bheight', bheight, ier)
+    ier = tc_read_cc_integer('j_bank', j_bank)
+    ier = tc_read_cc_integer('i_erosion_start', i_erosion_start)
+    ier = tc_read_cc_integer('i_erosion_end', i_erosion_end)
+    ier = tc_read_cc_double('bheight', bheight)
     !
     ! ------ Parameters for Chunk Block ------
     !
-    ! call iricmi_read_integer('j_chunk', j_chunk, ier)
-    ! call iricmi_read_real('t_chunk', t_chunk, ier)
-    !   call iricmi_read_real('d_chunk', d_chunk, ier)
-    ! call iricmi_read_real('h_chunk', h_chunk, ier)
+    ! ier = tc_read_cc_integer('j_chunk', j_chunk)
+    ! ier = tc_read_cc_double('t_chunk', t_chunk)
+    !   ier = tc_read_cc_double('d_chunk', d_chunk)
+    ! ier = tc_read_cc_double('h_chunk', h_chunk)
 
     j_chunk = 0
     t_chunk = 10.d0
@@ -10607,15 +10610,15 @@ Program Shimizu
     !
     ! ---- Parameters for Bank Smoothing -----
     !
-    call iricmi_read_integer('j_smooth', j_smooth, ier)
-    call iricmi_read_integer('i_smooth', i_smooth, ier)
+    ier = tc_read_cc_integer('j_smooth', j_smooth)
+    ier = tc_read_cc_integer('i_smooth', i_smooth)
     !
     ! ----- Parameter for Bank Re-distribution -----
     !
-    ! call iricmi_read_integer('j_smg', j_smg, ier)
-    ! call iricmi_read_real('ti_smg', ti_smg, ier)
-    ! call iricmi_read_integer('mtime', mtime, ier)
-    ! call iricmi_read_integer('mave', mave, ier)
+    ! ier = tc_read_cc_integer('j_smg', j_smg)
+    ! ier = tc_read_cc_double('ti_smg', ti_smg)
+    ! ier = tc_read_cc_integer('mtime', mtime)
+    ! ier = tc_read_cc_integer('mave', mave)
 
     j_smg  = 0
     ti_smg = 100.d0
@@ -10624,14 +10627,14 @@ Program Shimizu
     !
     ! ----- Parameters for Vegatation -----
     !
-    call iricmi_read_real('c_tree', c_tree, ier)
-    call iricmi_read_integer('j_vege', j_vege, ier)
+    ier = tc_read_cc_double('c_tree', c_tree)
+    ier = tc_read_cc_integer('j_vege', j_vege)
 
     !
     ! ----- Parameters for Inner Bend Refilling -----
-    ! call iricmi_read_integer('j_fill', j_fill, ier)
-    ! call iricmi_read_real('hdry', hdry, ier)
-    ! call iricmi_read_real('ti_fill', ti_fill, ier)
+    ! ier = tc_read_cc_integer('j_fill', j_fill)
+    ! ier = tc_read_cc_double('hdry', hdry)
+    ! ier = tc_read_cc_double('ti_fill', ti_fill)
 
     j_fill  = 0
     hdry    = 0.01d0
@@ -10640,25 +10643,25 @@ Program Shimizu
     !
     ! --- Other Parameters and Constants -----
     !
-    call iricmi_read_integer('lmax', lmax, ier)
-    call iricmi_read_real('alh', alh, ier)
-    call iricmi_read_real('rho', rho, ier)
-    call iricmi_read_real('spec', spec, ier)
-    call iricmi_read_real('slambda', slambda, ier)
+    ier = tc_read_cc_integer('lmax', lmax)
+    ier = tc_read_cc_double('alh', alh)
+    ier = tc_read_cc_double('rho', rho)
+    ier = tc_read_cc_double('spec', spec)
+    ier = tc_read_cc_double('slambda', slambda)
 
     dsmt = 1.d0/(1.d0-slambda)
 
     !
     ! --- Parameters for Hot Start ---
     !
-    call iricmi_read_integer('write_flag', i_re_flag_o, ier)
-    call iricmi_read_integer('read_flag', i_re_flag_i, ier)
-    call iricmi_read_integer('n_tempfile', n_rest, ier)
-    call iricmi_read_string('tmp_readfile', tmp_file_i, ier)
-    call iricmi_read_string('tmp_pass', tmp_pass, ier)
+    ier = tc_read_cc_integer('write_flag', i_re_flag_o)
+    ier = tc_read_cc_integer('read_flag', i_re_flag_i)
+    ier = tc_read_cc_integer('n_tempfile', n_rest)
+    ier = tc_read_cc_string('tmp_readfile', tmp_file_i)
+    ier = tc_read_cc_string('tmp_pass', tmp_pass)
 
     do ii = 0,9
-        call iricmi_read_real(tmp_caption(ii), opt_tmp(ii), ier)
+        ier = tc_read_cc_double(tmp_caption(ii), opt_tmp(ii))
     end do
     !
     do iii = 1, n_rest
@@ -10678,25 +10681,25 @@ Program Shimizu
 
     ! ----- Parameters for supplying sediment transport rate from the upstream end ------ !
 
-    call iricmi_read_integer('j_qbup', j_qbup, ier)
+    ier = tc_read_cc_integer('j_qbup', j_qbup)
 
     if (j_qbup == 0 ) then
         cse = 1.d0
     else
-        call iricmi_read_real('cse', cse, ier)
+        ier = tc_read_cc_double('cse', cse)
         cse = cse * 0.01d0
     end if
 
     !
     ! ----- Parameters for mixture model -----
     !
-    call iricmi_read_integer('j_mix', j_mix, ier)
-    call iricmi_read_integer('j_mix_dis', j_mix_dis, ier)
-    call iricmi_read_integer('j_mix_dis_dep', j_mix_dis_dep, ier)
-    call iricmi_read_real('e_m', e_m, ier)
-    call iricmi_read_real('e_d', e_d, ier)
-    call iricmi_read_real('e_thick', e_thick, ier)
-    call iricmi_read_integer('nm', nm, ier)
+    ier = tc_read_cc_integer('j_mix', j_mix)
+    ier = tc_read_cc_integer('j_mix_dis', j_mix_dis)
+    ier = tc_read_cc_integer('j_mix_dis_dep', j_mix_dis_dep)
+    ier = tc_read_cc_double('e_m', e_m)
+    ier = tc_read_cc_double('e_d', e_d)
+    ier = tc_read_cc_double('e_thick', e_thick)
+    ier = tc_read_cc_integer('nm', nm)
      
     if( j_qbs == 0 ) then
         j_mix = 0
@@ -10715,7 +10718,7 @@ Program Shimizu
     if( edition == 0 ) then
         csm = 1.d0
     else
-        call iricmi_read_real('csm', csm, ier)
+        ier = tc_read_cc_double('csm', csm)
     end if
 
     ! ------ flag parameter for output variables ------ !
@@ -10755,11 +10758,11 @@ Program Shimizu
         
     else
 
-        call iricmi_read_integer('jop_vort', jop_vort, ier)
-        call iricmi_read_integer('jop_fr'  , jop_fr  , ier)
-        call iricmi_read_integer('jop_zmin', jop_zmin, ier)
-        call iricmi_read_integer('jop_zave', jop_zave, ier)
-        call iricmi_read_integer('jop_have', jop_have, ier)
+        ier = tc_read_cc_integer('jop_vort', jop_vort)
+        ier = tc_read_cc_integer('jop_fr'  , jop_fr  )
+        ier = tc_read_cc_integer('jop_zmin', jop_zmin)
+        ier = tc_read_cc_integer('jop_zave', jop_zave)
+        ier = tc_read_cc_integer('jop_have', jop_have)
         
         if( j_qbs == 0 ) then
             jop_dz = 1
@@ -10771,27 +10774,27 @@ Program Shimizu
         else
             jop_dz = 0
             
-            call iricmi_read_integer('jop_fb', jop_fb, ier)
-            call iricmi_read_integer('jop_sh', jop_sh, ier)
-            call iricmi_read_integer('jop_qb', jop_qb, ier)
+            ier = tc_read_cc_integer('jop_fb', jop_fb)
+            ier = tc_read_cc_integer('jop_sh', jop_sh)
+            ier = tc_read_cc_integer('jop_qb', jop_qb)
             
             if( j_qbqs == 0 ) then
                 jop_sc = 1
             else
-                call iricmi_read_integer('jop_sc', jop_sc, ier)
+                ier = tc_read_cc_integer('jop_sc', jop_sc)
             end if
 
             if( j_mix==0 ) then
                 jop_md = 1
             else
-                call iricmi_read_integer('jop_md', jop_md, ier)
+                ier = tc_read_cc_integer('jop_md', jop_md)
             end if
             
         end if
     
     end if
 
-    call iricmi_read_integer('j_zb', j_zb, ier)
+    ier = tc_read_cc_integer('j_zb', j_zb)
      
     if( j_zb == 0 ) then
         do j = 1, nj4
@@ -10953,17 +10956,17 @@ Program Shimizu
     !
     ! ------ read boundary condition (discharge, water level) ---------- !
 
-    call iricmi_read_integer('j_q', j_q, ier)
-    call iricmi_read_real('q_ups_const', q_ups, ier)
+    ier = tc_read_cc_integer('j_q', j_q)
+    ier = tc_read_cc_double('q_ups_const', q_ups)
     if (j_q == 1) then
-        call iricmi_rin_real('q_ups', q_ups, ier)
+        ier = tc_rin_cc_double('q_ups', q_ups)
     end if
 
     if (j_conf /= 0) then
-        call iricmi_read_integer('j_q_t', j_q_t, ier)
-        call iricmi_read_real('q_ups_t_const', q_ups_t, ier)
+        ier = tc_read_cc_integer('j_q_t', j_q_t)
+        ier = tc_read_cc_double('q_ups_t_const', q_ups_t)
         if (j_q_t == 1) then
-            call iricmi_rin_real('q_ups_t', q_ups_t, ier)
+            ier = tc_rin_cc_double('q_ups_t', q_ups_t)
         end if
     end if
 
@@ -10987,7 +10990,7 @@ Program Shimizu
     if( j_mix == 1) then
         if( j_mix_dis == 0 ) then
 
-            call iricmi_read_functionalsize('mixfile_pp',tmpint,ier)
+            ier = tc_read_cc_functional_size('mixfile_pp',tmpint)
             allocate(xtmp(tmpint),ytmp(tmpint))
             !call iricmi_read_functional_vals('mixfile_pp',xtmp,ytmp,ier)
 
@@ -10998,7 +11001,7 @@ Program Shimizu
                 call initial_mix
             ENDIF
 
-            call iricmi_read_functionalwithname('mixfile_pp', 'diameter_k', xtmp, ier)
+            ier = tc_read_cc_functional_double('mixfile_pp', 'diameter_k', xtmp)
 
             do k = 0, nk
                 ddist_mm(k) = xtmp(k+1)
@@ -11008,7 +11011,7 @@ Program Shimizu
                 write(cm,'(i1)') n
                 mix_label = 'pp'//trim(cm)
 
-                call iricmi_read_functionalwithname('mixfile_pp', mix_label, ytmp, ier)
+                ier = tc_read_cc_functional_double('mixfile_pp', mix_label, ytmp)
           
                 do k = 0, nk
                     pdist_m_100(k,n) = ytmp(k+1)
@@ -11020,7 +11023,7 @@ Program Shimizu
 
             if ( j_mix_dis_dep == 1 ) then
 
-                call iricmi_read_functionalsize('mixfile_pp_d',tmpint,ier)
+                ier = tc_read_cc_functional_size('mixfile_pp_d',tmpint)
                 allocate(xtmp(tmpint),ytmp(tmpint))
 
                 if( tmpint-1 /= nk ) then
@@ -11033,7 +11036,7 @@ Program Shimizu
                     write(cm,'(i1)') n
                     mix_label = 'pp'//trim(cm)
 
-                    call iricmi_read_functionalwithname('mixfile_pp_d', mix_label, ytmp, ier)
+                    ier = tc_read_cc_functional_double('mixfile_pp_d', mix_label, ytmp)
 
                     do k = 0, nk
                         pdist_d_100(k,n) = ytmp(k+1)
@@ -11046,7 +11049,7 @@ Program Shimizu
             end if
         else
 
-            call iricmi_read_functionalsize('mixfile_fr',tmpint,ier)
+            ier = tc_read_cc_functional_size('mixfile_fr',tmpint)
             allocate(xtmp(tmpint),ytmp(tmpint))
             !call iricmi_read_functional_vals('mixfile_fr',xtmp,ytmp,ier)
 
@@ -11057,7 +11060,7 @@ Program Shimizu
                 call initial_mix
             ENDIF
 
-            call iricmi_read_functionalwithname('mixfile_fr', 'diameter_k', xtmp, ier)
+            ier = tc_read_cc_functional_double('mixfile_fr', 'diameter_k', xtmp)
 
             do k = 1, nk
                 ddist_mm(k) = xtmp(k)
@@ -11067,7 +11070,7 @@ Program Shimizu
                 write(cm,'(i1)') n
                 mix_label = 'fraction'//trim(cm)
 
-                call iricmi_read_functionalwithname('mixfile_fr', mix_label, ytmp, ier)
+                ier = tc_read_cc_functional_double('mixfile_fr', mix_label, ytmp)
 
                 do k = 1, nk
                     pdist_m_100(k,n) = ytmp(k)
@@ -11079,7 +11082,7 @@ Program Shimizu
 
             if ( j_mix_dis_dep == 1 ) then
              
-                call iricmi_read_functionalsize('mixfile_fr_d',tmpint,ier)
+                ier = tc_read_cc_functional_size('mixfile_fr_d',tmpint)
                 allocate(xtmp(tmpint),ytmp(tmpint))
 
                 if( tmpint /= nk ) then
@@ -11092,7 +11095,7 @@ Program Shimizu
                     write(cm,'(i1)') n
                     mix_label = 'fraction'//trim(cm)
 
-                    call iricmi_read_functionalwithname('mixfile_fr_d', mix_label, ytmp, ier)
+                    ier = tc_read_cc_functional_double('mixfile_fr_d', mix_label, ytmp)
 
                     do k = 0, nk
                         pdist_d_100(k,n) = ytmp(k)
@@ -11634,7 +11637,7 @@ Program Shimizu
         !$omp single
 
         ! ユーザがGUI上で "STOP" ボタンを押して実行をキャンセルしたか確認
-        call iricmi_check_cancel(istatus)
+        istatus = tc_check_cancel()
         if (istatus == 1) then
             write(*,*) "Solver is stopped because the STOP button was clicked."
             stop
@@ -11910,7 +11913,7 @@ Program Shimizu
 
     !$omp end parallel
 
-    call iricmi_model_terminate(ier)
+    ier = tc_model_finalize()
 
 END PROGRAM Shimizu
 
@@ -11921,7 +11924,10 @@ subroutine sync_and_output_result(dump,time,disch,im,jm,x,y,u,v,hs,z        &
                         ,z0,zb,vort,c,dmn,phi,fr &
                         ,rho, usta, ts,zave,zmin,have,qbx,qby,cc_m,nk,j_mix)
     use flag_op
-    use iricmi
+    use terracoupler_model
+    use terracoupler_time
+    use terracoupler_global_output
+    use terracoupler_not_with_regionname
 
     implicit none
     integer, intent(in) :: dump
@@ -11944,8 +11950,8 @@ subroutine sync_and_output_result(dump,time,disch,im,jm,x,y,u,v,hs,z        &
     nx=im
     ny=jm
     
-    call iricmi_rout_time(time, ier)
-    call iricmi_rout_real('Discharge(m3s-1)', disch, ier)
+    ier = tc_rout_time(time)
+    ier = tc_rout_global_double('Discharge(m3s-1)', disch)
 
     allocate(xx(nx, ny), stat=ier)
     allocate(yy(nx, ny), stat=ier)
@@ -12000,32 +12006,32 @@ subroutine sync_and_output_result(dump,time,disch,im,jm,x,y,u,v,hs,z        &
 
     !@todo grid change is not supported yet
     !call CG_IRIC_WRITE_SOL_GRIDCOORD2D_F(xx,yy,IER)
-    call iricmi_rout_grid_node_real("Velocity(ms-1)X",UData1,IER)
-    call iricmi_rout_grid_node_real("Velocity(ms-1)Y",VData1,IER)
-    call iricmi_rout_grid_node_real("Depth(m)",HData1,IER)
-    call iricmi_rout_grid_node_real("Elevation(m)",Zbdata1,IER)
-    call iricmi_rout_grid_node_real("WaterSurfaceElevation(m)",WSE,IER)
-    call iricmi_rout_grid_node_real("ShearStress(Nm-2)",ts0,IER)
+    IER = tc_rout_grid_node_double("Velocity(ms-1)X",UData1)
+    IER = tc_rout_grid_node_double("Velocity(ms-1)Y",VData1)
+    IER = tc_rout_grid_node_double("Depth(m)",HData1)
+    IER = tc_rout_grid_node_double("Elevation(m)",Zbdata1)
+    IER = tc_rout_grid_node_double("WaterSurfaceElevation(m)",WSE)
+    IER = tc_rout_grid_node_double("ShearStress(Nm-2)",ts0)
 
-    if( jop_dz   == 0 ) call iricmi_rout_grid_node_real("ElevationChange(m)",z01,IER)
-    if( jop_fb   == 0 ) call iricmi_rout_grid_node_real("FixedBedElevation(m)",zfixdata,IER)
+    if( jop_dz   == 0 ) IER = tc_rout_grid_node_double("ElevationChange(m)",z01)
+    if( jop_fb   == 0 ) IER = tc_rout_grid_node_double("FixedBedElevation(m)",zfixdata)
     !call iricmi_rout_grid2d_integer_node("IBC",IBC,IER)
-    if( jop_vort == 0 ) call iricmi_rout_grid_node_real("Vorticity(s-1)",vort1,IER)
-    if( jop_md   == 0 ) call iricmi_rout_grid_node_real("MeanDiameter(mm)",dmn1,IER)
-    if( jop_fr   == 0 ) call iricmi_rout_grid_node_real("FroudeNumber",fr1,IER)
-!   call iricmi_rout_grid_node_real("Phi",phi1,IER)
-    if( jop_sh   == 0 ) call iricmi_rout_grid_node_real("ShieldsNumber",ts1,IER)
-    if( jop_zmin == 0 ) call iricmi_rout_grid_node_real("CrossSectionalMinBedElev(m)",zmin1,IER)
-    if( jop_zave == 0 ) call iricmi_rout_grid_node_real("CrossSectionalAveBedElev(m)",zave1,IER)
-    if( jop_have == 0 ) call iricmi_rout_grid_node_real("CrossSectionalAveWaterLevel(m)",have1,IER)
+    if( jop_vort == 0 ) IER = tc_rout_grid_node_double("Vorticity(s-1)",vort1)
+    if( jop_md   == 0 ) IER = tc_rout_grid_node_double("MeanDiameter(mm)",dmn1)
+    if( jop_fr   == 0 ) IER = tc_rout_grid_node_double("FroudeNumber",fr1)
+!   IER = tc_rout_grid_node_double("Phi",phi1)
+    if( jop_sh   == 0 ) IER = tc_rout_grid_node_double("ShieldsNumber",ts1)
+    if( jop_zmin == 0 ) IER = tc_rout_grid_node_double("CrossSectionalMinBedElev(m)",zmin1)
+    if( jop_zave == 0 ) IER = tc_rout_grid_node_double("CrossSectionalAveBedElev(m)",zave1)
+    if( jop_have == 0 ) IER = tc_rout_grid_node_double("CrossSectionalAveWaterLevel(m)",have1)
     if( jop_qb   == 0 ) then
-        call iricmi_rout_grid_node_real("BedloadFlux(m2s-1)X",qbxData1,IER)
-        call iricmi_rout_grid_node_real("BedloadFlux(m2s-1)Y",qbyData1,IER)
+        IER = tc_rout_grid_node_double("BedloadFlux(m2s-1)X",qbxData1)
+        IER = tc_rout_grid_node_double("BedloadFlux(m2s-1)Y",qbyData1)
     end if
 
     if( jop_sc==0 ) then
         if( j_mix==0 ) then
-            call iricmi_rout_grid_node_real("SuspendedSedimentConcentration",ssc,IER)
+            IER = tc_rout_grid_node_double("SuspendedSedimentConcentration",ssc)
         else
             !do k = 1, nk
             !write(cm,'(i1)') k
@@ -12045,18 +12051,18 @@ subroutine sync_and_output_result(dump,time,disch,im,jm,x,y,u,v,hs,z        &
                 end do
             end do
 
-            !call iricmi_rout_grid_node_real(c_label,ssc,IER)
+            !IER = tc_rout_grid_node_double(c_label,ssc)
             !end do
 
-        call iricmi_rout_grid_node_real("SuspendedSedimentConcentration",ssc,IER)
+        IER = tc_rout_grid_node_double("SuspendedSedimentConcentration",ssc)
 
         end if
     end if
 
-    call iricmi_model_sync(ier)
+    ier = tc_model_sync()
 
     if (dump == 1) then
-        call iricmi_model_dump(ier)
+        ier = tc_model_dump()
     end if
 
 end subroutine sync_and_output_result
