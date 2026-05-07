@@ -11,19 +11,19 @@
 >
     <CalculationConditions>
         <Group caption="Solver Type">
-            <Item name="edition" caption="Select solver type" type="integer" default="0">
+            <Item name="edition" caption="Select solver type" description="Switches between Standard (0) and Advanced (1) solvers; Advanced enables additional sediment transport, turbulence, and morphological options." type="integer" default="0">
                 <Enumeration value="0" caption="Standard"/>
                 <Enumeration value="1" caption="+Advanced"/>
             </Item>
-            <Item name="j_qbs" caption="   Bed deformation" type="integer" default="0">
+            <Item name="j_qbs" caption="   Bed deformation" description="Controls whether bed deformation is computed (0=disabled, 1=enabled)." type="integer" default="0">
                 <Enumeration value="0" caption="Disabled"/>
                 <Enumeration value="1" caption="Enabled"/>
             </Item>
-            <Item name="j_cip" caption="   Finite differential method of advection terms" type="integer" default="2">
+            <Item name="j_cip" caption="   Finite differential method of advection terms" description="Selects finite-difference scheme for advection terms: 1=upwind (first-order), 2=CIP (higher-order, default)." type="integer" default="2">
                 <Enumeration value="1" caption="upwind scheme"/>
                 <Enumeration value="2" caption="CIP method"/>
             </Item>
-            <Item name="j_conf" caption="   +Confluence" type="integer" default="0">
+            <Item name="j_conf" caption="   +Confluence" description="Confluence handling: 0=disabled, 1=TypeA from left bank, 2=TypeB from left bank, 3=TypeB from right bank." type="integer" default="0">
                 <Enumeration value="0" caption="Disabled"/>
                 <Enumeration value="1" caption="Enabled : TypeA, from left bank"/>
                 <Enumeration value="2" caption="Enabled : TypeB, from left bank"/>
@@ -32,7 +32,7 @@
                     <Condition type="isEqual" target="edition" value="1"/>
                 </Condition>
             </Item>
-            <Item name="j_mix" caption="   +Bed material type" type="integer" default="0">
+            <Item name="j_mix" caption="   +Bed material type" description="Bed material type: 0=uniform diameter, 1=non-uniform (requires grain size distribution)." type="integer" default="0">
                 <Enumeration value="0" caption="Uniform"/>
                 <Enumeration value="1" caption="Non-uniform"/>
                 <Condition type="and">
@@ -41,14 +41,14 @@
                     <Condition type="isEqual" target="edition" value="1"/>
                 </Condition>
             </Item>
-            <Item name="j_qbqs" caption="   +Sediment transport type" type="integer" default="1">
+            <Item name="j_qbqs" caption="   +Sediment transport type" description="Sediment transport mode: 1=bed load only, 2=bed load + suspended load." type="integer" default="1">
                 <Enumeration value="1" caption="Bed load"/>
                 <Enumeration value="2" caption="Bed load and Suspended load"/>
                 <Condition type="and">
                     <Condition type="isEqual" target="edition" value="1"/>
                 </Condition>
             </Item>
-            <Item name="j_bedload" caption="   +Bedload transport formula for uniform sediment" type="integer" default="1">
+            <Item name="j_bedload" caption="   +Bedload transport formula for uniform sediment" description="Bed load transport formula: 0=M.P.M., 1=Ashida and Michiue." type="integer" default="1">
                 <Enumeration value="0" caption="M.P.M formula"/>
                 <Enumeration value="1" caption="Ashida and Michiue formula"/>
                 <Condition type="and">
@@ -56,7 +56,7 @@
                     <Condition type="isEqual" target="edition" value="1"/>
                 </Condition>
             </Item>
-            <Item name="j_qb_vec" caption="   +Vector of bedload transport" type="integer" default="0">
+            <Item name="j_qb_vec" caption="   +Vector of bedload transport" description="Bedload vector formula: 0=Watanabe, 1=Ashida-Egashira-Liu." type="integer" default="0">
                 <Enumeration value="0" caption="Watanabe formula"/>
                 <Enumeration value="1" caption="Ashida, Egashira and Liu formula"/>
                 <Condition type="and">
@@ -64,14 +64,14 @@
                     <Condition type="isEqual" target="edition" value="1"/>
                 </Condition>
             </Item>
-            <Item name="j_qsu" caption="   +Formula of upward flux of suspended load from river bed" type="integer" default="0">
+            <Item name="j_qsu" caption="   +Formula of upward flux of suspended load from river bed" description="Pickup (upward flux) formula for suspended load: 0=Itakura and Kishi, 1=Lane-Kalinski." type="integer" default="0">
                 <Enumeration value="0" caption="Itakura and Kishi formula"/>
                 <Enumeration value="1" caption="Lane - Kalinske formula"/>
                 <Condition type="and">
                     <Condition type="isEqual" target="edition" value="1"/>
                 </Condition>
             </Item>
-            <Item name="j_bank" caption="   +Bank erosion" type="integer" default="0">
+            <Item name="j_bank" caption="   +Bank erosion" description="Enables bank-erosion modeling (0=disabled, 1=enabled) based on the critical angle of repose." type="integer" default="0">
                 <Enumeration value="0" caption="Disabled"/>
                 <Enumeration value="1" caption="Enabled"/>
                 <Condition type="and">
@@ -81,14 +81,14 @@
                     <Condition type="isEqual" target="edition" value="1"/>
                 </Condition>
             </Item>
-            <Item name="j_collaps" caption="   +Slope collapse model" type="integer" default="0">
+            <Item name="j_collaps" caption="   +Slope collapse model" description="Enables slope-collapse model (0=disabled, 1=enabled) that removes material exceeding the critical angle of repose." type="integer" default="0">
                 <Enumeration value="0" caption="No"/>
                 <Enumeration value="1" caption="Yes"/>
                 <Condition type="and">
                     <Condition type="isEqual" target="edition" value="1"/>
                 </Condition>
             </Item>
-            <Item name="j_snu" caption="   +Turbulent model" type="integer" default="1">
+            <Item name="j_snu" caption="   +Turbulent model" description="Turbulence model: 0=constant eddy viscosity, 1=zero-equation model, 2=k-epsilon model." type="integer" default="1">
                 <Enumeration value="0" caption="Constant eddy viscosity"/>
                 <Enumeration value="1" caption="Zero equation model"/>
                 <Enumeration value="2" caption="K-epsilon model"/>
@@ -96,7 +96,7 @@
                     <Condition type="isEqual" target="edition" value="1"/>
                 </Condition>
             </Item>
-            <Item name="j_zb" caption="   +How to set elevation of fixed bed" type="integer" default="0">
+            <Item name="j_zb" caption="   +How to set elevation of fixed bed" description="Source of fixed-bed elevation: 0=use initial bed elevation in fixed-bed cells, 1=use the dedicated fixed-bed elevation grid attribute." type="integer" default="0">
                 <Enumeration value="0" caption="Use initial bed elevations of fixed bed cells"/>
                 <Enumeration value="1" caption="Use elevation data of fixed bed"/>
                 <Condition type="and">
@@ -106,7 +106,7 @@
         </Group>
 
         <Group caption="Boundary Condition">
-            <Item name="jrep" caption="Periodic boundary condition" type="integer" default="0">
+            <Item name="jrep" caption="Periodic boundary condition" description="Enables periodic boundary condition (0=disabled, 1=enabled) for cyclic domains." type="integer" default="0">
                 <Enumeration value="0" caption="Disabled"/>
                 <Enumeration value="1" caption="Enabled"/>
                 <Condition type="and">
@@ -114,25 +114,25 @@
                     <Condition type="isEqual" target="j_qbup" value="0"/>
                 </Condition>
             </Item>
-            <Item name="j_q" caption="Type" type="integer" default="0">
+            <Item name="j_q" caption="Type" description="Upstream discharge type: 0=constant, 1=time-dependent." type="integer" default="0">
                 <Enumeration value="0" caption="Constant"/>
                 <Enumeration value="1" caption="Time dependent"/>
             </Item>
-            <Item name="q_ups_const" caption="Constant value(m3/s)" type="double" default="1"/>
-            <Item name="q_ups" caption="Time dependent value" type="functional">
+            <Item name="q_ups_const" caption="Constant value(m3/s)" description="Constant upstream discharge (m3/s); used when j_q=0." type="double" default="1"/>
+            <Item name="q_ups" caption="Time dependent value" description="Time-dependent upstream discharge series; used when j_q=1." type="functional">
                 <Param name="time" caption="Time(sec)" type="double"/>
                 <Value name="discharge" caption="Discharge(m3/s)" type="double"/>
                 <Condition type="isEqual" target="j_q" value="1"/>
             </Item>
-            <Item name="j_q_t" caption="Type" type="integer" default="0">
+            <Item name="j_q_t" caption="Type" description="Tributary discharge type: 0=constant, 1=time-dependent. Active when j_conf&gt;=1." type="integer" default="0">
                 <Enumeration value="0" caption="Constant"/>
                 <Enumeration value="1" caption="Time dependent"/>
                 <Condition type="isGreaterThanOrEqual" target="j_conf" value="1"/>
             </Item>
-            <Item name="q_ups_t_const" caption="Constant value (m3/s)" type="double" default="1">
+            <Item name="q_ups_t_const" caption="Constant value (m3/s)" description="Constant tributary discharge (m3/s); used when j_q_t=0 with confluence enabled." type="double" default="1">
                 <Condition type="isGreaterThanOrEqual" target="j_conf" value="1"/>
             </Item>
-            <Item name="q_ups_t" caption="Time dependent value" type="functional">
+            <Item name="q_ups_t" caption="Time dependent value" description="Time-dependent tributary discharge series; used when j_q_t=1 with confluence enabled." type="functional">
                 <Param caption="Time (sec)" type="double"/>
                 <Value caption="Discharge (m3/s)" type="double"/>
                 <Condition type="and">
@@ -140,40 +140,40 @@
                     <Condition type="isGreaterThanOrEqual" target="j_conf" value="1"/>
                 </Condition>
             </Item>
-            <Item name="j_wl" caption="Type" type="integer" default="1">
+            <Item name="j_wl" caption="Type" description="Downstream water-surface boundary type: 0=constant level, 1=uniform flow (normal depth), 2=time-dependent, 3=free outflow." type="integer" default="1">
                 <Enumeration value="0" caption="Constant"/>
                 <Enumeration value="2" caption="Time dependent"/>
                 <Enumeration value="1" caption="Uniform flow"/>
                 <Enumeration value="3" caption="Free Outflow"/>
             </Item>
-            <Item name="h_dse_const" caption="Constant value (m)" type="double" default="0">
+            <Item name="h_dse_const" caption="Constant value (m)" description="Constant downstream water-surface elevation (m); used when j_wl=0." type="double" default="0">
                 <Condition type="or">
                     <Condition type="isEqual" target="j_wl" value="0"/>
                     <Condition type="isEqual" target="j_wl" value="2"/>
                 </Condition>
             </Item>
-            <Item name="h_dse" caption="Time dependent value" type="functional">
+            <Item name="h_dse" caption="Time dependent value" description="Time-dependent downstream water-level series; used when j_wl=2." type="functional">
                 <Param name="time" caption="Time (sec)" type="double"/>
                 <Value name="waterlevel" caption="Water level (m)" type="double"/>
                 <Condition type="isEqual" target="j_wl" value="2"/>
             </Item>
-            <Item name="j_slope" caption="Slope for uniform flow" type="integer" default="0">
+            <Item name="j_slope" caption="Slope for uniform flow" description="Source of slope for downstream uniform-flow assumption: 0=computed from grid geometry, 1=user-supplied constant." type="integer" default="0">
                 <Enumeration value="0" caption="Calculated from geographic data"/>
                 <Enumeration value="1" caption="Constant value"/>
                 <Condition type="isEqual" target="j_wl" value="1"/>
             </Item>
-            <Item name="bh_slope" caption="Slope value at downstream" type="double" default="0.001">
+            <Item name="bh_slope" caption="Slope value at downstream" description="Constant downstream slope value used when j_wl=1 and j_slope=1." type="double" default="0.001">
                 <Condition type="and">
                     <Condition type="isEqual" target="j_wl" value="1"/>
                     <Condition type="isEqual" target="j_slope" value="1"/>
                 </Condition>
             </Item>
-            <Item name="j_upv" caption="Calculation Type" type="integer" default="1">
+            <Item name="j_upv" caption="Calculation Type" description="Upstream velocity boundary type: 1=uniform flow (normal depth), 2=computed from upstream depth." type="integer" default="1">
                 <Enumeration value="1" caption="Uniform flow"/>
                 <Enumeration value="2" caption="Calculated from upstream depth"/>
                 <Condition type="isEqual" target="jrep" value="0"/>
             </Item>
-            <Item name="j_upv_slope" caption="Slope for uniform flow" type="integer" default="0">
+            <Item name="j_upv_slope" caption="Slope for uniform flow" description="Source of slope for upstream uniform-flow assumption: 0=computed from grid, 1=user-supplied constant." type="integer" default="0">
                 <Enumeration value="0" caption="Calculated from geographic data"/>
                 <Enumeration value="1" caption="Constant value"/>
                 <Condition type="and">
@@ -181,18 +181,18 @@
                     <Condition type="isEqual" target="j_upv" value="1"/>
                 </Condition>
             </Item>
-            <Item name="upv_slope" caption="   Slope value at upstream" type="double" default="0.001">
+            <Item name="upv_slope" caption="   Slope value at upstream" description="Constant upstream slope of the main channel; used when j_upv_slope=1." type="double" default="0.001">
                 <Condition type="and">
                     <Condition type="isEqual" target="j_upv_slope" value="1"/>
                 </Condition>
             </Item>
-            <Item name="upv_slope_t" caption="    +Slope value of tributary channel" type="double" default="0.001">
+            <Item name="upv_slope_t" caption="    +Slope value of tributary channel" description="Constant upstream slope of the tributary channel; used with confluence and j_upv_slope=1." type="double" default="0.001">
                 <Condition type="and">
                     <Condition type="isEqual" target="j_upv_slope" value="1"/>
                     <Condition type="isGreaterThanOrEqual" target="j_conf" value="1"/>
                 </Condition>
             </Item>
-            <Item name="j_qbup" caption="Change the supply rate of sediment from the upstream boundary" type="integer" default="0">
+            <Item name="j_qbup" caption="Change the supply rate of sediment from the upstream boundary" description="Enables modification of upstream sediment supply (0=disabled, 1=enabled) for non-equilibrium transport." type="integer" default="0">
                 <Enumeration value="0" caption="No"/>
                 <Enumeration value="1" caption="Yes"/>
                 <Condition type="and">
@@ -200,44 +200,44 @@
                     <Condition type="isEqual" target="jrep" value="0"/>
                 </Condition>
             </Item>
-            <Item name="cse" caption="The ratio of supplied sediment transport to an equilibrium sediment transport (%)" type="double" default="100">
+            <Item name="cse" caption="The ratio of supplied sediment transport to an equilibrium sediment transport (%)" description="Ratio of supplied to equilibrium sediment transport (%) at the upstream boundary; used when j_qbup=1." type="double" default="100">
                 <Condition type="isEqual" target="j_qbup" value="1"/>
             </Item>
         </Group>
 
         <Group caption="Time">
-            <Item name="thstart"     caption="Calculation start time (sec)"                            type="double"  default="0"/>
-            <Item name="etime"       caption="Calculation end time (sec)"                              type="double"  default="100"/>
-            <Item name="tuk"         caption="Output time interval (sec)"                              type="double"  default="10"/>
-            <Item name="dt"          caption="Calculation time step (sec)"                             type="double"  default="0.01"/>
-            <Item name="t_out_start" caption="Start time of output (sec)"                              type="double"  default="30"/>
-            <Item name="ster" caption="Start Time of bed deformation (sec) &lt;br&gt;[Negative is no bed deformation]" type="double" default="30">
+            <Item name="thstart"     caption="Calculation start time (sec)" description="Calculation start time (s)."                            type="double"  default="0"/>
+            <Item name="etime"       caption="Calculation end time (sec)" description="Calculation end time (s)."                              type="double"  default="100"/>
+            <Item name="tuk"         caption="Output time interval (sec)" description="Output time interval (s); controls the frequency of result snapshots."                              type="double"  default="10"/>
+            <Item name="dt"          caption="Calculation time step (sec)" description="Calculation time step (s); affects accuracy and stability of the explicit time integration."                             type="double"  default="0.01"/>
+            <Item name="t_out_start" caption="Start time of output (sec)" description="Time (s) at which result output begins; results before this time are discarded."                              type="double"  default="30"/>
+            <Item name="ster" caption="Start Time of bed deformation (sec) &lt;br&gt;[Negative is no bed deformation]" description="Time (s) at which bed deformation starts; a negative value disables bed deformation." type="double" default="30">
                 <Condition type="isEqual" target="j_qbs" value="1"/>
             </Item>
-            <Item name="lmax" caption="Maximum number of iterations of water surface calculation" type="integer" default="10"/>
-            <Item name="alh"  caption="Relaxation coefficient for water surface calculation"      type="double"  default="0.8"/>
+            <Item name="lmax" caption="Maximum number of iterations of water surface calculation" description="Maximum number of inner iterations of the water-surface (depth/discharge) solver per time step." type="integer" default="10"/>
+            <Item name="alh"  caption="Relaxation coefficient for water surface calculation" description="Relaxation coefficient (0-1) for the water-surface iterations; larger values yield more aggressive updates."      type="double"  default="0.8"/>
         </Group>
 
         <Group caption="Initial Water Surface">
-            <Item name="i_flow" caption="Initial water surface" type="integer" default="2">
+            <Item name="i_flow" caption="Initial water surface" description="Initial water-surface setup: 0=constant slope, 1=two-segment line, 2=uniform flow, 3=non-uniform flow." type="integer" default="2">
                 <Enumeration value="0" caption="Constant slope"/>
                 <Enumeration value="1" caption="Line"/>
                 <Enumeration value="2" caption="Uniform flow"/>
                 <Enumeration value="3" caption="Non uniform flow"/>
             </Item>
-            <Item name="h_slope" caption="Initial water-surface slope of main channel" type="double" default="0.001">
+            <Item name="h_slope" caption="Initial water-surface slope of main channel" description="Initial water-surface slope of the main channel; used when i_flow=0." type="double" default="0.001">
                 <Condition type="isEqual" target="i_flow" value="0"/>
             </Item>
-            <Item name="x_bk" caption="Distance of the break point from downstream end" type="double" default="5.0">
+            <Item name="x_bk" caption="Distance of the break point from downstream end" description="Distance (m) from the downstream end to the slope break point; used when i_flow=1." type="double" default="5.0">
                 <Condition type="isEqual" target="i_flow" value="1"/>
             </Item>
-            <Item name="h_slope_1" caption="Initial water-surface slope of downstream side" type="double" default="0.001">
+            <Item name="h_slope_1" caption="Initial water-surface slope of downstream side" description="Initial water-surface slope downstream of the break point; used when i_flow=1." type="double" default="0.001">
                 <Condition type="isEqual" target="i_flow" value="1"/>
             </Item>
-            <Item name="h_slope_2" caption="Initial water-surface slope of upstream side" type="double" default="0.001">
+            <Item name="h_slope_2" caption="Initial water-surface slope of upstream side" description="Initial water-surface slope upstream of the break point; used when i_flow=1." type="double" default="0.001">
                 <Condition type="isEqual" target="i_flow" value="1"/>
             </Item>
-            <Item name="h_slope_t" caption="   +Initial water-surface slope of tributary channel" type="double" default="0.001">
+            <Item name="h_slope_t" caption="   +Initial water-surface slope of tributary channel" description="Initial water-surface slope of the tributary channel; used when i_flow=0 with confluence enabled." type="double" default="0.001">
                 <Condition type="and">
                     <Condition type="isEqual" target="i_flow" value="0"/>
                     <Condition type="isGreaterThanOrEqual" target="j_conf" value="1"/>
@@ -246,49 +246,49 @@
         </Group>
 
         <Group caption="Bed material">
-            <Item name="diam" caption="Diameter of uniform bed material (mm)" type="double" default="0.55">
+            <Item name="diam" caption="Diameter of uniform bed material (mm)" description="Representative diameter of uniform bed material (mm); drives the critical shear stress and fall velocity." type="double" default="0.55">
                 <Condition type="isEqual" target="j_mix" value="0"/>
             </Item>
         </Group>
 
         <Group caption="Vegetation">
-            <Item name="c_tree" caption="Drag coefficient of tree" type="double" default="0.7"/>
-            <Item name="j_vege" caption="Use the data of vegetation height in the cells ?" type="integer" default="0">
+            <Item name="c_tree" caption="Drag coefficient of tree" description="Drag coefficient of vegetation; multiplied by the cell-wise vegetation density to compute additional flow resistance." type="double" default="0.7"/>
+            <Item name="j_vege" caption="Use the data of vegetation height in the cells ?" description="Whether per-cell vegetation height is used: 0=ignored, 1=read from the grid attribute." type="integer" default="0">
                 <Enumeration value="0" caption="No"/>
                 <Enumeration value="1" caption="Yes"/>
             </Item>
         </Group>
 
         <Group caption="+Confluence">
-            <Item name="j_m1" caption="Starting cross sectional grid number of main channel(j_m1)" type="integer" default="0" max="9999">
+            <Item name="j_m1" caption="Starting cross sectional grid number of main channel(j_m1)" description="Starting cross-section index of the main channel in the confluence region." type="integer" default="0" max="9999">
                 <Condition type="isGreaterThanOrEqual" target="j_conf" value="1"/>
             </Item>
-            <Item name="j_m2" caption="Ending cross sectional grid number of main channel(j_m2)" type="integer" default="0" max="9999">
+            <Item name="j_m2" caption="Ending cross sectional grid number of main channel(j_m2)" description="Ending cross-section index of the main channel in the confluence region." type="integer" default="0" max="9999">
                 <Condition type="isGreaterThanOrEqual" target="j_conf" value="1"/>
             </Item>
-            <Item name="j_t1" caption="Starting cross sectional grid number of tributary(j_t1)" type="integer" default="0" max="9999">
+            <Item name="j_t1" caption="Starting cross sectional grid number of tributary(j_t1)" description="Starting cross-section index of the tributary channel." type="integer" default="0" max="9999">
                 <Condition type="isGreaterThanOrEqual" target="j_conf" value="1"/>
             </Item>
-            <Item name="j_t2" caption="Ending cross sectional grid number of tributary(j_t2)" type="integer" default="0" max="9999">
+            <Item name="j_t2" caption="Ending cross sectional grid number of tributary(j_t2)" description="Ending cross-section index of the tributary channel." type="integer" default="0" max="9999">
                 <Condition type="isGreaterThanOrEqual" target="j_conf" value="1"/>
             </Item>
-            <Item name="i_t1" caption="Longitudinal grid number where tributary starts(i_t1)" type="integer" default="0" max="9999">
+            <Item name="i_t1" caption="Longitudinal grid number where tributary starts(i_t1)" description="Starting longitudinal grid index where the tributary joins the main channel." type="integer" default="0" max="9999">
                 <Condition type="isGreaterThanOrEqual" target="j_conf" value="1"/>
             </Item>
-            <Item name="i_t2" caption="Longitudinal grid number where tributary ends(i_t2)" type="integer" default="0" max="9999">
+            <Item name="i_t2" caption="Longitudinal grid number where tributary ends(i_t2)" description="Ending longitudinal grid index of the tributary reach." type="integer" default="0" max="9999">
                 <Condition type="isGreaterThanOrEqual" target="j_conf" value="1"/>
             </Item>
         </Group>
 
         <Group caption="+Non-uniform material">
-            <Item name="j_mix_dis" caption="Grain size distribution is given based on;" type="integer" default="0">
+            <Item name="j_mix_dis" caption="Grain size distribution is given based on;" description="Format of grain-size distribution input: 0=passing percentage, 1=fraction. Active when j_mix=1." type="integer" default="0">
                 <Enumeration value="0" caption="Passing percenrage"/>
                 <Enumeration value="1" caption="Fraction"/>
                 <Condition type="and">
                     <Condition type="isEqual" target="j_mix" value="1"/>
                 </Condition>
             </Item>
-            <Item name="mixfile_pp" caption="Initial grain size distribution in mixed layer (passing percentage)" type="functional">
+            <Item name="mixfile_pp" caption="Initial grain size distribution in mixed layer (passing percentage)" description="Initial grain-size distribution of the mixed layer expressed as passing percentage per region; used when j_mix_dis=0." type="functional">
                 <Param name="diameter_k" caption="Diameter(mm)" type="double"/>
                 <Value name="pp0" caption="Region1(%)"  type="double"/>
                 <Value name="pp1" caption="Region2(%)"  type="double"/>
@@ -305,7 +305,7 @@
                     <Condition type="isEqual" target="j_mix_dis" value="0"/>
                 </Condition>
             </Item>
-            <Item name="mixfile_fr" caption="Initial grain size distribution in mixed layer (fraction)" type="functional">
+            <Item name="mixfile_fr" caption="Initial grain size distribution in mixed layer (fraction)" description="Initial grain-size distribution of the mixed layer expressed as fraction per region; used when j_mix_dis=1." type="functional">
                 <Param name="diameter_k" caption="Diameter(mm)" type="double"/>
                 <Value name="fraction0" caption="Region1(%)"  type="double"/>
                 <Value name="fraction1" caption="Region2(%)"  type="double"/>
@@ -322,14 +322,14 @@
                     <Condition type="isEqual" target="j_mix_dis" value="1"/>
                 </Condition>
             </Item>
-            <Item name="j_mix_dis_dep" caption="Grain size distribution in deposited layer is;" type="integer" default="0">
+            <Item name="j_mix_dis_dep" caption="Grain size distribution in deposited layer is;" description="Distribution in the deposited layer: 0=same as the mixed layer, 1=user-specified." type="integer" default="0">
                 <Enumeration value="0" caption="Same in mixed layer"/>
                 <Enumeration value="1" caption="Given"/>
                 <Condition type="and">
                     <Condition type="isEqual" target="j_mix" value="1"/>
                 </Condition>
             </Item>
-            <Item name="mixfile_pp_d" caption="Initial grain size distribution in deposited layer (passing percentage)" type="functional">
+            <Item name="mixfile_pp_d" caption="Initial grain size distribution in deposited layer (passing percentage)" description="Initial grain-size distribution of the deposited layer as passing percentage; used when j_mix_dis_dep=1 and j_mix_dis=0." type="functional">
                 <Param name="diameter_k" caption="Diameter(mm)" type="double"/>
                 <Value name="pp0" caption="Region1(%)"  type="double"/>
                 <Value name="pp1" caption="Region2(%)"  type="double"/>
@@ -347,7 +347,7 @@
                     <Condition type="isEqual" target="j_mix_dis_dep" value="1"/>
                 </Condition>
             </Item>
-            <Item name="mixfile_fr_d" caption="Initial grain size distribution in deposited layer (fraction)" type="functional">
+            <Item name="mixfile_fr_d" caption="Initial grain size distribution in deposited layer (fraction)" description="Initial grain-size distribution of the deposited layer as fraction; used when j_mix_dis_dep=1 and j_mix_dis=1." type="functional">
                 <Param name="diameter_k" caption="Diameter(mm)" type="double"/>
                 <Value name="fraction0" caption="Region1(%)"  type="double"/>
                 <Value name="fraction1" caption="Region2(%)"  type="double"/>
@@ -365,42 +365,42 @@
                     <Condition type="isEqual" target="j_mix_dis_dep" value="1"/>
                 </Condition>
             </Item>
-            <Item name="e_m" caption="Thickness of bedload layer(m)" type="double" default="0.01">
+            <Item name="e_m" caption="Thickness of bedload layer(m)" description="Thickness of the active (mixing) bed layer (m); controls the rate of sediment exchange with the flow." type="double" default="0.01">
                 <Condition type="isEqual" target="j_mix" value="1"/>
             </Item>
-            <Item name="e_d" caption="Thickness of deposited layer(m)" type="double" default="0.01">
+            <Item name="e_d" caption="Thickness of deposited layer(m)" description="Thickness of a newly deposited layer (m); affects bed stratification memory." type="double" default="0.01">
                 <Condition type="isEqual" target="j_mix" value="1"/>
             </Item>
-            <Item name="e_thick" caption="Thickness of movable bed layer under the initial bed(m)" type="double" default="0.1">
+            <Item name="e_thick" caption="Thickness of movable bed layer under the initial bed(m)" description="Thickness of movable bed material below the initial bed (m); sets the lower limit of erosion." type="double" default="0.1">
                 <Condition type="isEqual" target="j_mix" value="1"/>
             </Item>
-            <Item name="nm" caption="Maximum number of deposited layer" type="integer" default="30" max="9999">
+            <Item name="nm" caption="Maximum number of deposited layer" description="Maximum number of deposited layers tracked; controls how much bed history the solver retains." type="integer" default="30" max="9999">
                 <Condition type="isEqual" target="j_mix" value="1"/>
             </Item>
         </Group>
 
         <Group caption="+Bank erosion">
-            <Item name="i_erosion_start" caption="Bank erosion starting section number from upstream end" type="integer" default="5">
+            <Item name="i_erosion_start" caption="Bank erosion starting section number from upstream end" description="Index of the first cross-section (from the upstream end) at which bank erosion is allowed." type="integer" default="5">
                 <Condition type="isEqual" target="j_bank" value="1"/>
             </Item>
-            <Item name="i_erosion_end" caption="Bank erosion end section number from downstream end" type="integer" default="5" max="9999">
+            <Item name="i_erosion_end" caption="Bank erosion end section number from downstream end" description="Index of the last cross-section (from the downstream end) at which bank erosion is allowed." type="integer" default="5" max="9999">
                 <Condition type="isEqual" target="j_bank" value="1"/>
             </Item>
-            <Item name="bheight" caption="Height of bank (m)" type="double" default="0.03">
+            <Item name="bheight" caption="Height of bank (m)" description="Height of the cohesive bank above the movable bed (m); caps the maximum erosion depth per step." type="double" default="0.03">
                 <Condition type="isEqual" target="j_bank" value="1"/>
             </Item>
-            <Item name="j_smooth" caption="Bank smoothing" type="integer" default="0">
+            <Item name="j_smooth" caption="Bank smoothing" description="Enables bank smoothing (0=disabled, 1=enabled) to suppress non-physical sharp angles." type="integer" default="0">
                 <Enumeration value="0" caption="No"/>
                 <Enumeration value="1" caption="Yes"/>
                 <Condition type="isEqual" target="j_bank" value="1"/>
             </Item>
-            <Item name="i_smooth" caption="Smoothing range in downstream direction" type="integer" default="5">
+            <Item name="i_smooth" caption="Smoothing range in downstream direction" description="Downstream range in grid cells over which bank smoothing is applied; used when j_smooth=1." type="integer" default="5">
                 <Condition type="and">
                     <Condition type="isEqual" target="j_bank" value="1"/>
                     <Condition type="isEqual" target="j_smooth" value="1"/>
                 </Condition>
             </Item>
-            <Item name="tantc" caption="Tangent value of the critical angle of repose of the bed material" type="double" default="0.3">
+            <Item name="tantc" caption="Tangent value of the critical angle of repose of the bed material" description="Tangent of the critical angle of repose for the bed material (0.3 corresponds to about 17 degrees); used in collapse and bank-erosion models." type="double" default="0.3">
                 <Condition type="or">
                     <Condition type="isEqual" target="j_bank" value="1"/>
                     <Condition type="isEqual" target="j_collaps" value="1"/>
@@ -409,12 +409,12 @@
         </Group>
 
         <Group caption="+Secondary flow">
-            <Item name="snst" caption="Strength of secondary flows for sediment transport" type="double" default="7.0">
+            <Item name="snst" caption="Strength of secondary flows for sediment transport" description="Strength of the secondary flow effect on sediment transport in curved reaches." type="double" default="7.0">
                 <Condition type="and">
                     <Condition type="isEqual" target="edition" value="1"/>
                 </Condition>
             </Item>
-            <Item name="j_sf" caption="Use a transport equation of vorticity for calculating a secondary flow" type="integer" default="0">
+            <Item name="j_sf" caption="Use a transport equation of vorticity for calculating a secondary flow" description="Enables a vorticity-transport equation solver for secondary flow (0=disabled, 1=enabled) in place of the empirical secondary-flow model." type="integer" default="0">
                 <Enumeration value="0" caption="No"/>
                 <Enumeration value="1" caption="Yes"/>
                 <Condition type="isEqual" target="edition" value="1"/>
@@ -422,39 +422,39 @@
         </Group>
 
         <Group caption="+Others">
-            <Item name="rho" caption="Density of water (kg/m&lt;sup&gt;3&lt;/sup&gt;)" type="double" default="1000.0">
+            <Item name="rho" caption="Density of water (kg/m&lt;sup&gt;3&lt;/sup&gt;)" description="Density of water (kg/m^3); used in friction and settling-velocity calculations." type="double" default="1000.0">
                 <Condition type="and">
                     <Condition type="isEqual" target="edition" value="1"/>
                 </Condition>
             </Item>
-            <Item name="spec" caption="Relative weight of bed material" type="double" default="1.65">
+            <Item name="spec" caption="Relative weight of bed material" description="Specific weight of bed material relative to water (default 1.65 for sand); used in critical shear stress and sediment flux." type="double" default="1.65">
                 <Condition type="and">
                     <Condition type="isEqual" target="edition" value="1"/>
                 </Condition>
             </Item>
-            <Item name="slambda" caption="Void ratio of bed material" type="double" default="0.4">
+            <Item name="slambda" caption="Void ratio of bed material" description="Void ratio of bed material (0-1, default 0.4); converts sediment mass change to bed-elevation change." type="double" default="0.4">
                 <Condition type="and">
                     <Condition type="isEqual" target="edition" value="1"/>
                 </Condition>
             </Item>
-            <Item name="a_snu" caption="A for eddy viscosity coefficient (k/6u*h x A + B)" type="double" default="1">
-                <Condition type="and">
-                    <Condition type="isEqual" target="edition" value="1"/>
-                    <Condition type="isEqual" target="j_snu" value="1"/>
-                </Condition>
-            </Item>
-            <Item name="b_snu" caption="B for eddy viscosity coefficient (k/6u*h x A + B)" type="double" default="0">
+            <Item name="a_snu" caption="A for eddy viscosity coefficient (k/6u*h x A + B)" description="Coefficient A in the eddy-viscosity formula nu_t = k/(6 u* h) * A + B; used when j_snu=1." type="double" default="1">
                 <Condition type="and">
                     <Condition type="isEqual" target="edition" value="1"/>
                     <Condition type="isEqual" target="j_snu" value="1"/>
                 </Condition>
             </Item>
-            <Item name="csm" caption="Morphological factor" type="double" default="1">
+            <Item name="b_snu" caption="B for eddy viscosity coefficient (k/6u*h x A + B)" description="Coefficient B in the eddy-viscosity formula nu_t = k/(6 u* h) * A + B; used when j_snu=1." type="double" default="0">
+                <Condition type="and">
+                    <Condition type="isEqual" target="edition" value="1"/>
+                    <Condition type="isEqual" target="j_snu" value="1"/>
+                </Condition>
+            </Item>
+            <Item name="csm" caption="Morphological factor" description="Morphological acceleration factor; multiplies sediment transport to speed up bed evolution." type="double" default="1">
                 <Condition type="and">
                     <Condition type="isEqual" target="edition" value="1"/>
                 </Condition>
             </Item>
-            <Item name="n_parallel" caption="Number of threads for parallel computation (Only multi core PC)" type="integer" default="1">
+            <Item name="n_parallel" caption="Number of threads for parallel computation (Only multi core PC)" description="Number of OpenMP threads used for parallel computation (1 = single-threaded)." type="integer" default="1">
                 <Condition type="and">
                     <Condition type="isEqual" target="edition" value="1"/>
                 </Condition>
@@ -462,17 +462,17 @@
         </Group>
 
         <Group caption="+Hot Start">
-            <Item name="write_flag" caption="Output temporary files" type="integer" default="0">
+            <Item name="write_flag" caption="Output temporary files" description="Enables writing of restart (temporary) files (0=disabled, 1=enabled)." type="integer" default="0">
                 <Enumeration value="0" caption="No"/>
                 <Enumeration value="1" caption="Yes"/>
                 <Condition type="and">
                     <Condition type="isEqual" target="edition" value="1"/>
                 </Condition>
             </Item>
-            <Item name="tmp_pass" caption="Temporary File Path" type="string" default="Write Path">
+            <Item name="tmp_pass" caption="Temporary File Path" description="Directory path where restart files are written." type="string" default="Write Path">
                 <Condition type="isEqual" target="write_flag" value="1"/>
             </Item>
-            <Item name="n_tempfile" caption="Number of temporary files" type="integer" default="0">
+            <Item name="n_tempfile" caption="Number of temporary files" description="Number of restart-file snapshots to keep (0=1 file, 1=2 files, ..., 9=10 files)." type="integer" default="0">
                 <Enumeration value="0" caption="1"/>
                 <Enumeration value="1" caption="2"/>
                 <Enumeration value="2" caption="3"/>
@@ -485,120 +485,112 @@
                 <Enumeration value="9" caption="10"/>
                 <Condition type="isEqual" target="write_flag" value="1"/>
             </Item>
-            <Item name="outtime_tmp0" caption="Output time of temp file 0(unit:second)" type="double" default="20">
+            <Item name="outtime_tmp0" caption="Output time of temp file 0(unit:second)" description="Simulation time (s) at which restart file 0 is written." type="double" default="20">
                 <Condition type="isEqual" target="write_flag" value="1"/>
             </Item>
-            <Item name="outtime_tmp1" caption="Output time of temp file 1(unit:second)" type="double" default="40">
+            <Item name="outtime_tmp1" caption="Output time of temp file 1(unit:second)" description="Simulation time (s) at which restart file 1 is written." type="double" default="40">
                 <Condition type="and">
                     <Condition type="isEqual" target="write_flag" value="1"/>
                     <Condition type="isGreaterThan" target="n_tempfile" value="0"/>
                 </Condition>
             </Item>
-            <Item name="outtime_tmp2" caption="Output time of temp file 2(unit:second)" type="double" default="60">
+            <Item name="outtime_tmp2" caption="Output time of temp file 2(unit:second)" description="Simulation time (s) at which restart file 2 is written." type="double" default="60">
                 <Condition type="and">
                     <Condition type="isEqual" target="write_flag" value="1"/>
                     <Condition type="isGreaterThan" target="n_tempfile" value="1"/>
                 </Condition>
             </Item>
-            <Item name="outtime_tmp3" caption="Output time of temp file 3(unit:second)" type="double" default="80">
+            <Item name="outtime_tmp3" caption="Output time of temp file 3(unit:second)" description="Simulation time (s) at which restart file 3 is written." type="double" default="80">
                 <Condition type="and">
                     <Condition type="isEqual" target="write_flag" value="1"/>
                     <Condition type="isGreaterThan" target="n_tempfile" value="2"/>
                 </Condition>
             </Item>
-            <Item name="outtime_tmp4" caption="Output time of temp file 4(unit:second)" type="double" default="100">
+            <Item name="outtime_tmp4" caption="Output time of temp file 4(unit:second)" description="Simulation time (s) at which restart file 4 is written." type="double" default="100">
                 <Condition type="and">
                     <Condition type="isEqual" target="write_flag" value="1"/>
                     <Condition type="isGreaterThan" target="n_tempfile" value="3"/>
                 </Condition>
             </Item>
-            <Item name="outtime_tmp5" caption="Output time of temp file 5(unit:second)" type="double" default="120">
+            <Item name="outtime_tmp5" caption="Output time of temp file 5(unit:second)" description="Simulation time (s) at which restart file 5 is written." type="double" default="120">
                 <Condition type="and">
                     <Condition type="isEqual" target="write_flag" value="1"/>
                     <Condition type="isGreaterThan" target="n_tempfile" value="4"/>
                 </Condition>
             </Item>
-            <Item name="outtime_tmp6" caption="Output time of temp file 6(unit:second)" type="double" default="140">
+            <Item name="outtime_tmp6" caption="Output time of temp file 6(unit:second)" description="Simulation time (s) at which restart file 6 is written." type="double" default="140">
                 <Condition type="and">
                     <Condition type="isEqual" target="write_flag" value="1"/>
                     <Condition type="isGreaterThan" target="n_tempfile" value="5"/>
                 </Condition>
             </Item>
-            <Item name="outtime_tmp7" caption="Output time of temp file 7(unit:second)" type="double" default="160">
+            <Item name="outtime_tmp7" caption="Output time of temp file 7(unit:second)" description="Simulation time (s) at which restart file 7 is written." type="double" default="160">
                 <Condition type="and">
                     <Condition type="isEqual" target="write_flag" value="1"/>
                     <Condition type="isGreaterThan" target="n_tempfile" value="6"/>
                 </Condition>
             </Item>
-            <Item name="outtime_tmp8" caption="Output time of temp file 8(unit:second)" type="double" default="180">
+            <Item name="outtime_tmp8" caption="Output time of temp file 8(unit:second)" description="Simulation time (s) at which restart file 8 is written." type="double" default="180">
                 <Condition type="and">
                     <Condition type="isEqual" target="write_flag" value="1"/>
                     <Condition type="isGreaterThan" target="n_tempfile" value="7"/>
                 </Condition>
             </Item>
-            <Item name="outtime_tmp9" caption="Output time of temp file 9(unit:second)" type="double" default="200">
+            <Item name="outtime_tmp9" caption="Output time of temp file 9(unit:second)" description="Simulation time (s) at which restart file 9 is written." type="double" default="200">
                 <Condition type="and">
                     <Condition type="isEqual" target="write_flag" value="1"/>
                     <Condition type="isGreaterThan" target="n_tempfile" value="8"/>
                 </Condition>
             </Item>
-            <Item name="read_flag" caption="Calculate from initial or temporary file" type="integer" default="0">
+            <Item name="read_flag" caption="Calculate from initial or temporary file" description="Run start mode: 0=from initial conditions, 1=restart from a temporary file." type="integer" default="0">
                 <Enumeration value="0" caption="Initial"/>
                 <Enumeration value="1" caption="Restart"/>
                 <Condition type="and">
                     <Condition type="isEqual" target="edition" value="1"/>
                 </Condition>
             </Item>
-            <Item name="tmp_readfile" caption="Input Temporary File Name" type="string" default="Select File">
+            <Item name="tmp_readfile" caption="Input Temporary File Name" description="Path to the input restart file; used when read_flag=1." type="string" default="Select File">
                 <Condition type="isEqual" target="read_flag" value="1"/>
             </Item>
         </Group>
 
         <Group caption="+Output variables">
-            <Item name="jop_vort" caption="Vorticity" type="integer" default="0">
+            <Item name="jop_vort" caption="Vorticity" description="Toggles output of vorticity (0=output, 1=skip)." type="integer" default="0">
                 <Enumeration value="0" caption="Yes"/>
                 <Enumeration value="1" caption="No"/>
                 <Condition type="and">
                     <Condition type="isEqual" target="edition" value="1"/>
                 </Condition>
             </Item>
-            <Item name="jop_fr" caption="Froude number" type="integer" default="0">
+            <Item name="jop_fr" caption="Froude number" description="Toggles output of the Froude number Fr = V / sqrt(g h) (0=output, 1=skip)." type="integer" default="0">
                 <Enumeration value="0" caption="Yes"/>
                 <Enumeration value="1" caption="No"/>
                 <Condition type="and">
                     <Condition type="isEqual" target="edition" value="1"/>
                 </Condition>
             </Item>
-            <Item name="jop_zmin" caption="Minimun bed elevation in the cross sections" type="integer" default="0">
+            <Item name="jop_zmin" caption="Minimun bed elevation in the cross sections" description="Toggles output of the minimum bed elevation per cross-section (0=output, 1=skip)." type="integer" default="0">
                 <Enumeration value="0" caption="Yes"/>
                 <Enumeration value="1" caption="No"/>
                 <Condition type="and">
                     <Condition type="isEqual" target="edition" value="1"/>
                 </Condition>
             </Item>
-            <Item name="jop_zave" caption="Averaged bed elevation in the cross sections" type="integer" default="0">
+            <Item name="jop_zave" caption="Averaged bed elevation in the cross sections" description="Toggles output of the cross-sectionally averaged bed elevation (0=output, 1=skip)." type="integer" default="0">
                 <Enumeration value="0" caption="Yes"/>
                 <Enumeration value="1" caption="No"/>
                 <Condition type="and">
                     <Condition type="isEqual" target="edition" value="1"/>
                 </Condition>
             </Item>
-            <Item name="jop_have" caption="Averaged water level in the cross sections" type="integer" default="0">
+            <Item name="jop_have" caption="Averaged water level in the cross sections" description="Toggles output of the cross-sectionally averaged water level (0=output, 1=skip)." type="integer" default="0">
                 <Enumeration value="0" caption="Yes"/>
                 <Enumeration value="1" caption="No"/>
                 <Condition type="and">
                     <Condition type="isEqual" target="edition" value="1"/>
                 </Condition>
             </Item>
-            <Item name="jop_fb" caption="Elevation of fixed bed" type="integer" default="0">
-                <Enumeration value="0" caption="Yes"/>
-                <Enumeration value="1" caption="No"/>
-                <Condition type="and">
-                    <Condition type="isEqual" target="edition" value="1"/>
-                    <Condition type="isEqual" target="j_qbs" value="1"/>
-                </Condition>
-            </Item>
-            <Item name="jop_sh" caption="Shields number" type="integer" default="0">
+            <Item name="jop_fb" caption="Elevation of fixed bed" description="Toggles output of the fixed-bed elevation (0=output, 1=skip); used when j_qbs=1." type="integer" default="0">
                 <Enumeration value="0" caption="Yes"/>
                 <Enumeration value="1" caption="No"/>
                 <Condition type="and">
@@ -606,7 +598,7 @@
                     <Condition type="isEqual" target="j_qbs" value="1"/>
                 </Condition>
             </Item>
-            <Item name="jop_qb" caption="Bedload" type="integer" default="0">
+            <Item name="jop_sh" caption="Shields number" description="Toggles output of the Shields number (0=output, 1=skip)." type="integer" default="0">
                 <Enumeration value="0" caption="Yes"/>
                 <Enumeration value="1" caption="No"/>
                 <Condition type="and">
@@ -614,7 +606,15 @@
                     <Condition type="isEqual" target="j_qbs" value="1"/>
                 </Condition>
             </Item>
-            <Item name="jop_sc" caption="Suspended load concentration" type="integer" default="0">
+            <Item name="jop_qb" caption="Bedload" description="Toggles output of bedload flux components (0=output, 1=skip)." type="integer" default="0">
+                <Enumeration value="0" caption="Yes"/>
+                <Enumeration value="1" caption="No"/>
+                <Condition type="and">
+                    <Condition type="isEqual" target="edition" value="1"/>
+                    <Condition type="isEqual" target="j_qbs" value="1"/>
+                </Condition>
+            </Item>
+            <Item name="jop_sc" caption="Suspended load concentration" description="Toggles output of suspended-sediment concentration (0=output, 1=skip); used when j_qbqs=2." type="integer" default="0">
                 <Enumeration value="0" caption="Yes"/>
                 <Enumeration value="1" caption="No"/>
                 <Condition type="and">
@@ -623,7 +623,7 @@
                     <Condition type="isEqual" target="j_qbqs" value="1"/>
                 </Condition>
             </Item>
-            <Item name="jop_md" caption="Mean diameter" type="integer" default="0">
+            <Item name="jop_md" caption="Mean diameter" description="Toggles output of mean sediment diameter (0=output, 1=skip); used when j_mix=1." type="integer" default="0">
                 <Enumeration value="0" caption="Yes"/>
                 <Enumeration value="1" caption="No"/>
                 <Condition type="and">
@@ -640,20 +640,20 @@
             <GridAttributes>
                 <!-- RMCD changed Bed Elevation to Elevation for consistency in MD_SWMS -->
                 <!-- Note: 元 default="max" は TerraCoupler 非対応のため省略 (ソルバ側でグリッド最大値を採用) -->
-                <Attribute name="Elevation"      caption="Elevation (m)"                       type="double"  position="node"/>
-                <Attribute name="Elevation_zb"   caption="Elevation of fixed bed (m)"          type="double"  position="node"/>
-                <Attribute name="Obstacle"       caption="Obstacle"                            type="integer" position="cell" default="0">
+                <Attribute name="Elevation"      caption="Elevation (m)" description="Initial bed elevation at each node (m); primary topography input that defines the calculation domain and drives gravity-driven flow."                       type="double"  position="node"/>
+                <Attribute name="Elevation_zb"   caption="Elevation of fixed bed (m)" description="Elevation of the fixed (non-erodible) bed at each node (m); used as the lower limit of erosion when j_zb=1."          type="double"  position="node"/>
+                <Attribute name="Obstacle"       caption="Obstacle" description="Cell flag marking impermeable obstacles: 0=normal cell, 1=obstacle (excluded from flow and sediment transport)."                            type="integer" position="cell" default="0">
                     <Enumeration value="0" caption="Normal cell"/>
                     <Enumeration value="1" caption="Obstacle"/>
                 </Attribute>
-                <Attribute name="Fix_movable"    caption="Fixed or Movable Bed"                type="integer" position="cell" default="0">
+                <Attribute name="Fix_movable"    caption="Fixed or Movable Bed" description="Cell flag indicating whether the bed is movable: 0=movable bed, 1=fixed bed (no bed deformation in this cell)."                type="integer" position="cell" default="0">
                     <Enumeration value="0" caption="Movable bed"/>
                     <Enumeration value="1" caption="Fixed bed"/>
                 </Attribute>
-                <Attribute name="vege_density"   caption="Density of Vegetation (m-1)"         type="double"  position="cell" default="0"/>
-                <Attribute name="vege_height"    caption="Height of Vegetation (m)"            type="double"  position="cell" default="0"/>
-                <Attribute name="roughness_cell" caption="Manning&apos;s roughness coefficient" type="double"  position="cell" default="0.03"/>
-                <Attribute name="mix_cell"       caption="Grain size distribution"             type="integer" position="cell" default="0">
+                <Attribute name="vege_density"   caption="Density of Vegetation (m-1)" description="Vegetation density per cell (1/m); contributes to additional flow resistance via the drag coefficient c_tree."         type="double"  position="cell" default="0"/>
+                <Attribute name="vege_height"    caption="Height of Vegetation (m)" description="Vegetation height per cell (m); used when j_vege=1 to limit the depth over which vegetation drag is applied."            type="double"  position="cell" default="0"/>
+                <Attribute name="roughness_cell" caption="Manning&apos;s roughness coefficient" description="Manning's roughness coefficient per cell; sets the bottom-friction term in the momentum equations." type="double"  position="cell" default="0.03"/>
+                <Attribute name="mix_cell"       caption="Grain size distribution" description="Region index (0..9) selecting which grain-size distribution from the +Non-uniform material tab applies to this cell (used when j_mix=1)."             type="integer" position="cell" default="0">
                     <Enumeration value="0" caption="Region 1"/>
                     <Enumeration value="1" caption="Region 2"/>
                     <Enumeration value="2" caption="Region 3"/>
@@ -667,29 +667,29 @@
                 </Attribute>
             </GridAttributes>
             <GridOutputs>
-                <Output name="Velocity(ms-1)X"                  caption="Velocity(ms-1)X"                  type="double" position="node"/>
-                <Output name="Velocity(ms-1)Y"                  caption="Velocity(ms-1)Y"                  type="double" position="node"/>
-                <Output name="Depth(m)"                         caption="Depth(m)"                         type="double" position="node"/>
-                <Output name="Elevation(m)"                     caption="Elevation(m)"                     type="double" position="node"/>
-                <Output name="WaterSurfaceElevation(m)"         caption="WaterSurfaceElevation(m)"         type="double" position="node"/>
-                <Output name="ShearStress(Nm-2)"                caption="ShearStress(Nm-2)"                type="double" position="node"/>
-                <Output name="ElevationChange(m)"               caption="ElevationChange(m)"               type="double" position="node"/>
-                <Output name="FixedBedElevation(m)"             caption="FixedBedElevation(m)"             type="double" position="node"/>
-                <Output name="Vorticity(s-1)"                   caption="Vorticity(s-1)"                   type="double" position="node"/>
-                <Output name="MeanDiameter(mm)"                 caption="MeanDiameter(mm)"                 type="double" position="node"/>
-                <Output name="FroudeNumber"                     caption="FroudeNumber"                     type="double" position="node"/>
-                <Output name="ShieldsNumber"                    caption="ShieldsNumber"                    type="double" position="node"/>
-                <Output name="CrossSectionalMinBedElev(m)"      caption="CrossSectionalMinBedElev(m)"      type="double" position="node"/>
-                <Output name="CrossSectionalAveBedElev(m)"      caption="CrossSectionalAveBedElev(m)"      type="double" position="node"/>
-                <Output name="CrossSectionalAveWaterLevel(m)"   caption="CrossSectionalAveWaterLevel(m)"   type="double" position="node"/>
-                <Output name="BedloadFlux(m2s-1)X"              caption="BedloadFlux(m2s-1)X"              type="double" position="node"/>
-                <Output name="BedloadFlux(m2s-1)Y"              caption="BedloadFlux(m2s-1)Y"              type="double" position="node"/>
-                <Output name="SuspendedSedimentConcentration"   caption="SuspendedSedimentConcentration"   type="double" position="node"/>
+                <Output name="Velocity(ms-1)X"                  caption="Velocity(ms-1)X"                  description="Depth-averaged flow velocity x-component at each node (m/s)."                                                              type="double" position="node"/>
+                <Output name="Velocity(ms-1)Y"                  caption="Velocity(ms-1)Y"                  description="Depth-averaged flow velocity y-component at each node (m/s)."                                                              type="double" position="node"/>
+                <Output name="Depth(m)"                         caption="Depth(m)"                         description="Water depth at each node (m)."                                                                                             type="double" position="node"/>
+                <Output name="Elevation(m)"                     caption="Elevation(m)"                     description="Current bed elevation at each node (m); reflects bed deformation when j_qbs=1."                                            type="double" position="node"/>
+                <Output name="WaterSurfaceElevation(m)"         caption="WaterSurfaceElevation(m)"         description="Water-surface elevation at each node (m), equal to bed elevation plus depth."                                              type="double" position="node"/>
+                <Output name="ShearStress(Nm-2)"                caption="ShearStress(Nm-2)"                description="Bed shear stress magnitude at each node (N/m^2)."                                                                          type="double" position="node"/>
+                <Output name="ElevationChange(m)"               caption="ElevationChange(m)"               description="Cumulative bed-elevation change from the initial bed at each node (m)."                                                    type="double" position="node"/>
+                <Output name="FixedBedElevation(m)"             caption="FixedBedElevation(m)"             description="Elevation of the fixed (non-erodible) bed at each node (m); output only when bed deformation and jop_fb output are enabled." type="double" position="node"/>
+                <Output name="Vorticity(s-1)"                   caption="Vorticity(s-1)"                   description="Vertical component of flow vorticity at each node (1/s); output controlled by jop_vort."                                  type="double" position="node"/>
+                <Output name="MeanDiameter(mm)"                 caption="MeanDiameter(mm)"                 description="Mean grain diameter of the surface bed material at each node (mm); output for non-uniform sediment (j_mix=1, jop_md)."     type="double" position="node"/>
+                <Output name="FroudeNumber"                     caption="FroudeNumber"                     description="Froude number Fr = V / sqrt(g h) at each node; output controlled by jop_fr."                                              type="double" position="node"/>
+                <Output name="ShieldsNumber"                    caption="ShieldsNumber"                    description="Shields number (non-dimensional bed shear stress) at each node; output controlled by jop_sh."                              type="double" position="node"/>
+                <Output name="CrossSectionalMinBedElev(m)"      caption="CrossSectionalMinBedElev(m)"      description="Minimum bed elevation in the cross-section containing this node (m); output controlled by jop_zmin."                      type="double" position="node"/>
+                <Output name="CrossSectionalAveBedElev(m)"      caption="CrossSectionalAveBedElev(m)"      description="Cross-sectionally averaged bed elevation broadcast to each node in that cross-section (m); output controlled by jop_zave." type="double" position="node"/>
+                <Output name="CrossSectionalAveWaterLevel(m)"   caption="CrossSectionalAveWaterLevel(m)"   description="Cross-sectionally averaged water level broadcast to each node in that cross-section (m); output controlled by jop_have." type="double" position="node"/>
+                <Output name="BedloadFlux(m2s-1)X"              caption="BedloadFlux(m2s-1)X"              description="Bedload sediment flux x-component per unit width at each node (m^2/s); output controlled by jop_qb."                      type="double" position="node"/>
+                <Output name="BedloadFlux(m2s-1)Y"              caption="BedloadFlux(m2s-1)Y"              description="Bedload sediment flux y-component per unit width at each node (m^2/s); output controlled by jop_qb."                      type="double" position="node"/>
+                <Output name="SuspendedSedimentConcentration"   caption="SuspendedSedimentConcentration"   description="Depth-averaged suspended-sediment concentration at each node; output for suspended-load mode (j_qbqs=2, jop_sc)."         type="double" position="node"/>
             </GridOutputs>
         </GridType>
     </GridTypes>
 
     <GlobalOutputs>
-        <Output name="Discharge(m3s-1)" caption="Discharge(m3s-1)" type="double"/>
+        <Output name="Discharge(m3s-1)" caption="Discharge(m3s-1)" description="Total upstream discharge of the main channel at the current time step (m^3/s); a single scalar value per output snapshot." type="double"/>
     </GlobalOutputs>
 </SolverDefinition>
