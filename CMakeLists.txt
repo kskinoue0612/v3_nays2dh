@@ -14,9 +14,15 @@ set(TERRACOUPLER_DIR "/home/kskinoue/terracoupler" CACHE PATH "Path to terracoup
 
 file(GLOB TC_LIBF_SOURCES "${TERRACOUPLER_DIR}/libf/src/*.f90")
 
-find_library(TERRACOUPLER_LIB
+find_library(TERRACOUPLER_C_LIB
     NAMES terracoupler_c
     HINTS "${TERRACOUPLER_DIR}/libc/build"
+    REQUIRED
+)
+
+find_library(TERRACOUPLER_LIB
+    NAMES terracoupler
+    HINTS "${TERRACOUPLER_DIR}/lib/build"
     REQUIRED
 )
 
@@ -27,6 +33,7 @@ add_executable(Nays2DH
 
 target_link_libraries(Nays2DH
     PRIVATE
+        ${TERRACOUPLER_C_LIB}
         ${TERRACOUPLER_LIB}
         OpenMP::OpenMP_Fortran
 )
