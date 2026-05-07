@@ -9,13 +9,25 @@ if (NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
 endif()
 
 find_package(OpenMP REQUIRED COMPONENTS Fortran)
-find_package(iricmilib REQUIRED)
 
-add_executable(Nays2DH src/Nays2DH.f90)
+set(TERRACOUPLER_DIR "/home/kskinoue/terracoupler" CACHE PATH "Path to terracoupler repository root")
+
+file(GLOB TC_LIBF_SOURCES "${TERRACOUPLER_DIR}/libf/src/*.f90")
+
+find_library(TERRACOUPLER_LIB
+    NAMES terracoupler_c
+    HINTS "${TERRACOUPLER_DIR}/libc/build"
+    REQUIRED
+)
+
+add_executable(Nays2DH
+    src/Nays2DH.f90
+    ${TC_LIBF_SOURCES}
+)
 
 target_link_libraries(Nays2DH
     PRIVATE
-        iricmi::iricmi
+        ${TERRACOUPLER_LIB}
         OpenMP::OpenMP_Fortran
 )
 
@@ -27,7 +39,10 @@ if (CMAKE_Fortran_COMPILER_ID STREQUAL "Intel" OR
         target_compile_options(Nays2DH PRIVATE $<$<CONFIG:Release>:-O3>)
     endif()
 elseif (CMAKE_Fortran_COMPILER_ID STREQUAL "GNU")
-    target_compile_options(Nays2DH PRIVATE $<$<CONFIG:Release>:-O3>)
+    target_compile_options(Nays2DH PRIVATE
+        $<$<CONFIG:Release>:-O3>
+        -ffree-line-length-none
+    )
 endif()
 
 include(GNUInstallDirs)
