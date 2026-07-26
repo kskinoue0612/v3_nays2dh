@@ -10343,7 +10343,9 @@ Program Shimizu
 
     ! for cngs i/0
     INTEGER :: IER
-    REAL(8) :: qptemp
+    ! qptemp は tc_rout_global_double() にアドレスを登録する変数なので、
+    ! 実行中ずっと生存する主プログラムの変数として TARGET 属性を付ける。
+    REAL(8), TARGET :: qptemp
     REAL(8), DIMENSION(:), ALLOCATABLE :: xtmp, ytmp, ytmp2
     INTEGER :: tmpint
     integer :: iricmi_dump
@@ -10564,6 +10566,11 @@ Program Shimizu
     ier = tc_read_cc_double('t_out_start', t_out_start)
     !
      ier = tc_rout_exchange_interval(dt)
+
+    ! グローバル出力はアドレス登録なので、実行中ずっと生存する主プログラムの
+    ! 変数を一度だけ登録する。以降は qptemp に値を代入するだけでよい。
+    qptemp = 0.d0
+    ier = tc_rout_global_double('Discharge(m3s-1)', qptemp)
 
     ! ---- Parameters for Numerical Calculation -----
     !
@@ -11699,7 +11706,7 @@ Program Shimizu
             !
         end if
 
-        call sync_and_output_result(iricmi_dump,time,qptemp,im,jm       &
+        call sync_and_output_result(iricmi_dump,time,im,jm              &
             ,x,y,uxx,uyy,hsxx,z,z0,zb_g,voltex,c_g,dmn,phi_g,fr_g       &
             ,rho, us_g, ts_g,z_ave,z_min,h_ave,qbxx,qbyy,cc_m,nk,j_mix)
 
@@ -11920,7 +11927,7 @@ END PROGRAM Shimizu
 !--------------------------------------------------------------------------------
 ! synchronize with other model and output result
 !--------------------------------------------------------------------------------  
-subroutine sync_and_output_result(dump,time,disch,im,jm,x,y,u,v,hs,z        &
+subroutine sync_and_output_result(dump,time,im,jm,x,y,u,v,hs,z              &
                         ,z0,zb,vort,c,dmn,phi,fr &
                         ,rho, usta, ts,zave,zmin,have,qbx,qby,cc_m,nk,j_mix)
     use flag_op
@@ -11931,7 +11938,7 @@ subroutine sync_and_output_result(dump,time,disch,im,jm,x,y,u,v,hs,z        &
 
     implicit none
     integer, intent(in) :: dump
-    real(8), intent(in) :: time, disch, rho
+    real(8), intent(in) :: time, rho
     integer, intent(in) :: im, jm, nk, j_mix
     real(8),dimension(0:im,0:jm),intent(in) :: u, v, hs, z, z0, zb, vort, qbx, qby
     real(8),dimension(0:im,0:jm),intent(in) :: x, y, dmn, c, fr, usta, ts, zmin, zave, have, phi
@@ -11951,7 +11958,6 @@ subroutine sync_and_output_result(dump,time,disch,im,jm,x,y,u,v,hs,z        &
     ny=jm
     
     ier = tc_rout_time(time)
-    ier = tc_rout_global_double('Discharge(m3s-1)', disch)
 
     allocate(xx(nx, ny), stat=ier)
     allocate(yy(nx, ny), stat=ier)

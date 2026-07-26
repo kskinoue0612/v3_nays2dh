@@ -10,19 +10,25 @@ endif()
 
 find_package(OpenMP REQUIRED COMPONENTS Fortran)
 
-set(TERRACOUPLER_DIR "/home/kskinoue/terracoupler" CACHE PATH "Path to terracoupler repository root")
+set(TERRACOUPLER_DIR "$ENV{HOME}/terracoupler" CACHE PATH "Path to terracoupler repository root")
 
 file(GLOB TC_LIBF_SOURCES "${TERRACOUPLER_DIR}/libf/src/*.f90")
 
 find_library(TERRACOUPLER_C_LIB
     NAMES terracoupler_c
-    HINTS "${TERRACOUPLER_DIR}/libc/build"
+    HINTS
+        "${TERRACOUPLER_DIR}/build/libc/src"
+        "${TERRACOUPLER_DIR}/libc/build"
+        "${TERRACOUPLER_DIR}/libc"
     REQUIRED
 )
 
 find_library(TERRACOUPLER_LIB
     NAMES terracoupler
-    HINTS "${TERRACOUPLER_DIR}/lib/build"
+    HINTS
+        "${TERRACOUPLER_DIR}/build/lib/src"
+        "${TERRACOUPLER_DIR}/lib/build"
+        "${TERRACOUPLER_DIR}/lib"
     REQUIRED
 )
 
